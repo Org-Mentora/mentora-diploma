@@ -304,6 +304,7 @@ export const en = {
     enterPassword: 'Enter your password',
     phone: 'Enter a valid phone',
     offices: 'Up to 5 offices',
+    officeLength: 'Each office can have up to 200 characters',
     passwordsMatch: 'Passwords do not match',
     currentPassword: 'Enter your current password',
     code: 'The code has 6 digits',

@@ -306,6 +306,7 @@ export const es: Messages = {
     enterPassword: 'Ingresá tu contraseña',
     phone: 'Ingresá un teléfono válido',
     offices: 'Hasta 5 consultorios',
+    officeLength: 'Cada consultorio puede tener hasta 200 caracteres',
     passwordsMatch: 'Las contraseñas no coinciden',
     currentPassword: 'Ingresá tu contraseña actual',
     code: 'El código tiene 6 dígitos',

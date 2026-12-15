@@ -36,6 +36,12 @@ const RULES = {
   loginPerEmail: { name: 'login-email', limit: 30, windowMs: HOUR_MS, key: RateLimiter.byEmail },
   loginPerIp: { name: 'login-ip', limit: 50, windowMs: 15 * MINUTE_MS, key: RateLimiter.byIp },
   registerPerIp: { name: 'register-ip', limit: 10, windowMs: HOUR_MS, key: RateLimiter.byIp },
+  passwordChangePerIp: {
+    name: 'password-change-ip',
+    limit: 10,
+    windowMs: 15 * MINUTE_MS,
+    key: RateLimiter.byIp,
+  },
   recoveryPerEmail: {
     name: 'recovery-email',
     limit: 5,
@@ -108,11 +114,16 @@ export class AuthRoutes {
       await this.presenters.resetPassword(HttpViews.noContent(res)).present(input);
     });
 
-    router.put('/password', this.guard.requireSession, async (req, res) => {
-      const view = new SessionHttpView(new ExpressResponderAdapter(res), this.cookie, 200);
-      const data = InputParser.parse(ChangePasswordRequestSchema, req.body);
-      await this.presenters.changePassword(view).present({ actor: ActorReader.from(res), data });
-    });
+    router.put(
+      '/password',
+      this.guard.requireSession,
+      limit.limit(RULES.passwordChangePerIp),
+      async (req, res) => {
+        const view = new SessionHttpView(new ExpressResponderAdapter(res), this.cookie, 200);
+        const data = InputParser.parse(ChangePasswordRequestSchema, req.body);
+        await this.presenters.changePassword(view).present({ actor: ActorReader.from(res), data });
+      },
+    );
 
     router.put('/profile', this.guard.requireSession, async (req, res) => {
       const data = InputParser.parse(UpdateProfileRequestSchema, req.body);

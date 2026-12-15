@@ -55,12 +55,14 @@ export function RegisterPage() {
             id={field.name}
             label={t(field.label)}
             error={errors[field.name]?.message}
+            required
             {...(field.name === 'password' ? { hint: passwordHint } : {})}
           >
             <Input
               id={field.name}
               type={'type' in field ? field.type : 'text'}
               autoComplete={field.autoComplete}
+              required
               aria-invalid={!!errors[field.name]}
               {...form.register(field.name)}
             />

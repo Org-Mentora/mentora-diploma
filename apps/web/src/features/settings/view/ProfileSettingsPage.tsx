@@ -39,10 +39,12 @@ export function ProfileSettingsPage() {
                 id={field.name}
                 label={t(field.label)}
                 error={errors[field.name]?.message}
+                required
               >
                 <Input
                   id={field.name}
                   type={'type' in field ? field.type : 'text'}
+                  required
                   aria-invalid={!!errors[field.name]}
                   {...vm.form.register(field.name)}
                 />

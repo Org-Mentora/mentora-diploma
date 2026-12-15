@@ -27,7 +27,13 @@ const profileShape = {
   licenseNumber: z.string().trim().min(1, 'validation.required'),
   email: z.email('validation.email'),
   phone: z.string().trim().min(6, 'validation.phone'),
-  offices: z.string().refine((value) => AuthForms.offices(value).length <= 5, 'validation.offices'),
+  offices: z
+    .string()
+    .refine((value) => AuthForms.offices(value).length <= 5, 'validation.offices')
+    .refine(
+      (value) => AuthForms.offices(value).every((office) => office.length <= 200),
+      'validation.officeLength',
+    ),
 };
 
 export const registerFormSchema = z
