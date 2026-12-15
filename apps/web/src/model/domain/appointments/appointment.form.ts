@@ -5,6 +5,7 @@ import type {
 } from '@mentora/contracts';
 import { format } from 'date-fns';
 import { z } from 'zod';
+import { MAX_FEE } from '../reports/fees.form';
 
 export const appointmentFormSchema = z.object({
   patientId: z.string().min(1, 'validation.selectPatient'),
@@ -19,7 +20,10 @@ export const appointmentFormSchema = z.object({
   type: z.enum(['first_visit', 'control', 'follow_up', 'medication', 'other']),
   modality: z.enum(['in_person', 'virtual']),
   notes: z.string(),
-  fee: z.string().refine((v) => v.trim() === '' || Number(v) >= 0, 'validation.fee'),
+  fee: z
+    .string()
+    .refine((v) => v.trim() === '' || Number(v) >= 0, 'validation.fee')
+    .refine((v) => v.trim() === '' || Number(v) <= MAX_FEE, 'validation.feeMax'),
 });
 
 export type AppointmentFormValues = z.infer<typeof appointmentFormSchema>;

@@ -319,6 +319,7 @@ export const es: Messages = {
     logoFormat: 'Formato no admitido. Se aceptan PNG o JPEG de hasta 512 KB',
     logoSize: 'El logo es demasiado grande. Se aceptan PNG o JPEG de hasta 512 KB',
     fee: 'Ingresá un monto positivo o dejalo vacío',
+    feeMax: 'Hasta 100.000.000',
     contact: 'Dejá un teléfono o un email',
     time: 'Usá HH:mm',
     range: 'El fin debe ser posterior al inicio',

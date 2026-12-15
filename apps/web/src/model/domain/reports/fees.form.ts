@@ -1,7 +1,12 @@
 import type { ConsultationFeesDto, UpdateConsultationFeesRequestDto } from '@mentora/contracts';
 import { z } from 'zod';
 
-const amount = z.string().refine((v) => v.trim() === '' || Number(v) > 0, 'validation.fee');
+export const MAX_FEE = 100_000_000;
+
+const amount = z
+  .string()
+  .refine((v) => v.trim() === '' || Number(v) > 0, 'validation.fee')
+  .refine((v) => v.trim() === '' || Number(v) <= MAX_FEE, 'validation.feeMax');
 
 export const feesFormSchema = z.object({
   first_visit: amount,

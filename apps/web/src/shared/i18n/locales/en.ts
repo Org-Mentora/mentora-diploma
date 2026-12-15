@@ -317,6 +317,7 @@ export const en = {
     logoFormat: 'Unsupported format. Accepted: PNG or JPEG, up to 512 KB',
     logoSize: 'The logo is too large. Accepted: PNG or JPEG, up to 512 KB',
     fee: 'Enter a positive amount or leave it empty',
+    feeMax: 'Up to 100,000,000',
     contact: 'Leave a phone number or an email',
     time: 'Use HH:mm',
     range: 'The end must be after the start',
