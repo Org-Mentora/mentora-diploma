@@ -58,10 +58,10 @@ account already exists, it does nothing.
 
 | Data | Details |
 | --- | --- |
-| Professional | Laura Gómez, Clinical Psychology, 2 offices, 14-day trial, Visa test card `•••• 4242`, monthly plan chosen |
+| Professional | Laura Gómez, Psicología clínica, 2 offices, 14-day trial (active until 2099 after `pnpm demo:reset`), Visa test card `•••• 4242`, monthly plan chosen |
 | Patients (8) | Full and minimal profiles. Juan Pérez has insurance, a family contact and allergies. Martín Rodríguez has debt. Sofía Martínez booked online without a phone (accepted request), so her messages go by email. Diego López is discharged |
-| Clinical records | 8 consultations with DSM-5 diagnoses (F41.1, F32.1, F43.10, F42.2, F43.21) and medications (sertraline, escitalopram, fluoxetine), dated 7 to 90 days ago |
-| Agenda | 6 appointments in the next 7 days plus Sofía's accepted online booking about two weeks ahead, in person and virtual (Ana Romero's is cancelled), with WhatsApp confirmations in each patient's "Messages" tab |
+| Clinical records | All demo texts are in Spanish. 8 consultations with DSM-5 diagnoses (F41.1, F32.1, F43.10, F42.2, F43.21) and medications (sertraline, escitalopram, fluoxetine), dated 7 to 90 days ago |
+| Agenda | A later appointment today (if before 18:00), 6 appointments in the next 7 days plus Sofía's accepted online booking about two weeks ahead, in person and virtual (Ana Romero's is cancelled), with WhatsApp confirmations in each patient's "Messages" tab |
 | Virtual consultation | A Jitsi meeting for Lucía Fernández's virtual appointment |
 | Access log | Juan Pérez's record has view and register entries |
 
@@ -72,14 +72,24 @@ Seed settings in `.env`:
 | `SEED_DEMO_DATA` | `true` | `false` skips the seed |
 | `DEMO_EMAIL` / `DEMO_PASSWORD` | `demo@mentora.test` / `Demo1234` | Demo login. The password needs 8+ characters with a letter and a digit |
 
+### Refresh the demo data
+
+Appointment dates are relative to the day of the seed. Before a demo, recreate the demo account:
+
+```bash
+pnpm demo:reset   # with the stack running
+```
+
+It deletes only the demo account and what it owns, runs the seed again (Spanish data, dates from
+today), keeps the plan active until 2099 and adds past attended appointments for the earnings
+report. Other accounts stay. Agents do this with the `start-demo` skill ("levantá mentora").
+
 ### Reset the database
 
 ```bash
 docker compose down -v          # stops everything and deletes the MongoDB volume
 docker compose up -d            # fresh database, the seed loads the demo data again
 ```
-
-Appointment dates are relative to the day of the seed. Reset when they are in the past.
 
 ### Other Docker commands
 

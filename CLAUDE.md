@@ -15,6 +15,7 @@ pnpm codegen        # API zod contracts → openapi.json → DTO types → RTK Q
 pnpm docs:classes   # regenerate docs/architecture/class-diagram.md after changing classes
 pnpm smoke          # end-to-end smoke test against BASE_URL (default http://localhost:8080)
 pnpm seed           # demo account + test data against `pnpm dev` (compose runs it on `up`)
+pnpm demo:reset     # recreate only the demo account with Spanish data dated from today (stack running)
 pnpm db:backup | pnpm db:restore <file>   # local MongoDB dump / restore into backups/
 docker compose up --build            # full stack + demo data: web :8080, api :3000 (/api/docs)
 docker compose up -d mongo           # only MongoDB for `pnpm dev`
@@ -41,6 +42,7 @@ docker compose up -d mongo           # only MongoDB for `pnpm dev`
 - `.claude/skills/new-backend-module`: add an API module or use case (MVP).
 - `.claude/skills/new-frontend-feature`: add a screen (MVVM).
 - `.claude/skills/new-adr`: record or supersede a decision.
+- `.claude/skills/start-demo`: bring the stack up with fresh demo data ("levantá mentora").
 
 ## ADR index
 
