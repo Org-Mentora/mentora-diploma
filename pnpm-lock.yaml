@@ -209,8 +209,8 @@ importers:
         specifier: 9.12.3
         version: 9.12.3
       nodemailer:
-        specifier: 10.2.1
-        version: 10.2.1
+        specifier: 10.6.6
+        version: 10.6.6
       pino:
         specifier: 10.4.0
         version: 10.4.0
@@ -3317,8 +3317,8 @@ packages:
   node-readfiles@0.2.0:
     resolution: {integrity: sha512-SU00ZarexNlE4Rjdm83vglt5Y9yiQ+XI1XpflWlb7q7UTN1JUItm69xMeiQCTxtTfnzt+83T8Cx+vI2ED++VDA==}
 
-  nodemailer@10.2.1:
-    resolution: {integrity: sha512-ZrDNsPFoDMwefNs7sJwrYiEJ/CG4ClJWDZv05iNJsEBWa8GRDry1QJHTJxsuTAY9eDDKjX4k+q3SxslXJOao7w==}
+  nodemailer@10.6.6:
+    resolution: {integrity: sha512-ExGtgSByaI7csV6iLLlyFGMRo8c9xvVR+p8zvnguI4/ndjIHpAiSlA3mK7G6GGzl6IkCUvdt2ibUnf4SBDOHoA==}
     engines: {node: '>=20.0.0'}
 
   oas-kit-common@1.0.8:
@@ -6738,7 +6738,7 @@ snapshots:
     dependencies:
       es6-promise: 3.3.1
 
-  nodemailer@10.2.1: {}
+  nodemailer@10.6.6: {}
 
   oas-kit-common@1.0.8:
     dependencies:
