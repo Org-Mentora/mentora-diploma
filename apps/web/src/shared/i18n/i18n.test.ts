@@ -32,6 +32,12 @@ describe('i18n (language preference)', () => {
     expect(localizeServerMessage('This request was already accepted')).toBe(
       'Esta solicitud ya fue aceptada',
     );
+    expect(
+      localizeServerMessage('The Monthly plan costs 15000 ARS; the amount is not enough'),
+    ).toBe('El plan Monthly cuesta 15000 ARS; el monto no alcanza');
+    expect(localizeServerMessage('The patient has no phone number or email')).toBe(
+      'El paciente no tiene teléfono ni email',
+    );
     expect(localizeServerMessage('Something new: 42')).toBe('Something new: 42');
     expect(translate('Something new: 42')).toBe('Something new: 42');
   });

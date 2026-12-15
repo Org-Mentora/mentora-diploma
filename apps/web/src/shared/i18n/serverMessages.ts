@@ -49,6 +49,7 @@ const ES: Record<string, string> = {
   'The fee must be a positive amount': 'El honorario debe ser un monto positivo',
   'The minimum notice must be between 0 and 168 hours':
     'La anticipación mínima va de 0 a 168 horas',
+  'The patient has no phone number or email': 'El paciente no tiene teléfono ni email',
   'The payment date cannot be in the future': 'La fecha de pago no puede ser futura',
   'The payment provider is not available. Try again in a few minutes.':
     'El proveedor de pagos no está disponible. Probá de nuevo en unos minutos.',

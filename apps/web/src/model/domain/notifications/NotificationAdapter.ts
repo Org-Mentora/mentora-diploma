@@ -1,5 +1,5 @@
 import type { NotificationDto } from '@mentora/contracts';
-import { translate as t } from '@/shared/i18n';
+import { localizeServerMessage, translate as t } from '@/shared/i18n';
 import { Formats } from '../format/Formats';
 
 export type DeliveryTone = 'success' | 'warning' | 'danger' | 'secondary';
@@ -36,7 +36,9 @@ export class NotificationAdapter {
       recipient: dto.recipient ?? t('notifications.noRecipient'),
       statusLabel: t(`notifications.status.${dto.status}`),
       statusTone: TONE[dto.status],
-      detail: dto.error ? `${dto.error}${attempts}` : attempts.trim() || null,
+      detail: dto.error
+        ? `${localizeServerMessage(dto.error)}${attempts}`
+        : attempts.trim() || null,
     };
   }
 }
