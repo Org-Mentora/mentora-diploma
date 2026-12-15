@@ -104,7 +104,10 @@ await check('CU-04 register a patient', async () => {
     firstName: 'Paciente',
     lastName: 'Smoke',
     dni: String(randomInt(10_000_000, 99_999_999)),
+    birthDate: '1990-05-20',
+    gender: 'undisclosed',
     phone: '11 5555 1234',
+    email: 'paciente.smoke@mentora.test',
   });
   expect(status === 201, `status ${status}`);
   state.patientId = body.id;
@@ -149,7 +152,12 @@ await check('CU-09 register a consultation', async () => {
   const { status } = await call(
     'POST',
     `/api/patients/${state.patientId}/clinical-record/consultations`,
-    { date: new Date().toISOString(), type: 'virtual', reason: 'Smoke test' },
+    {
+      date: new Date().toISOString(),
+      type: 'virtual',
+      reason: 'Smoke test',
+      evolution: 'Smoke test evolution',
+    },
   );
   expect(status === 201, `status ${status}`);
 });
