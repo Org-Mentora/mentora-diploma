@@ -86,6 +86,7 @@ export function PaymentHistoryCard({ payments }: { payments: PaymentHistoryViewM
               id="amount"
               label={t('settings.payments.amountArs')}
               error={errors.amount?.message}
+              required
             >
               <Input
                 id="amount"
@@ -98,10 +99,11 @@ export function PaymentHistoryCard({ payments }: { payments: PaymentHistoryViewM
               id="paidAt"
               label={t('settings.payments.date')}
               error={errors.paidAt?.message}
+              required
             >
               <Input id="paidAt" type="date" {...payments.manualForm.register('paidAt')} />
             </FormField>
-            <FormField id="method" label={t('settings.payments.paidWith')}>
+            <FormField id="method" label={t('settings.payments.paidWith')} required>
               <NativeSelect id="method" {...payments.manualForm.register('method')}>
                 {payments.methodOptions.map((option) => (
                   <option key={option.value} value={option.value}>
@@ -110,8 +112,17 @@ export function PaymentHistoryCard({ payments }: { payments: PaymentHistoryViewM
                 ))}
               </NativeSelect>
             </FormField>
-            <FormField id="reference" label={t('settings.payments.reference')}>
-              <Input id="reference" {...payments.manualForm.register('reference')} />
+            <FormField
+              id="reference"
+              label={t('settings.payments.reference')}
+              error={errors.reference?.message}
+            >
+              <Input
+                id="reference"
+                maxLength={120}
+                aria-invalid={!!errors.reference}
+                {...payments.manualForm.register('reference')}
+              />
             </FormField>
           </form>
           {errors.root && (

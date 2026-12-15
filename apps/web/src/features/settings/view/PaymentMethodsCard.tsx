@@ -99,6 +99,7 @@ export function PaymentMethodsCard({ cards }: { cards: PaymentMethodsViewModel }
             <FormField
               id="holderName"
               label={t('settings.cards.holder')}
+              required
               error={addErrors.holderName?.message}
               className="sm:col-span-2"
             >
@@ -111,6 +112,7 @@ export function PaymentMethodsCard({ cards }: { cards: PaymentMethodsViewModel }
             <FormField
               id="cardNumber"
               label={t('settings.cards.number')}
+              required
               error={addErrors.cardNumber?.message}
               className="sm:col-span-2"
             >
@@ -125,6 +127,7 @@ export function PaymentMethodsCard({ cards }: { cards: PaymentMethodsViewModel }
             <FormField
               id="expiry"
               label={t('settings.cards.expiry')}
+              required
               error={addErrors.expiry?.message}
             >
               <Input
@@ -134,7 +137,12 @@ export function PaymentMethodsCard({ cards }: { cards: PaymentMethodsViewModel }
                 {...cards.addForm.register('expiry')}
               />
             </FormField>
-            <FormField id="cvc" label={t('settings.cards.cvc')} error={addErrors.cvc?.message}>
+            <FormField
+              id="cvc"
+              label={t('settings.cards.cvc')}
+              error={addErrors.cvc?.message}
+              required
+            >
               <Input
                 id="cvc"
                 inputMode="numeric"
@@ -175,6 +183,7 @@ export function PaymentMethodsCard({ cards }: { cards: PaymentMethodsViewModel }
             <FormField
               id="editHolder"
               label={t('settings.cards.holder')}
+              required
               error={editErrors.holderName?.message}
             >
               <Input id="editHolder" {...cards.editForm.register('holderName')} />
@@ -182,6 +191,7 @@ export function PaymentMethodsCard({ cards }: { cards: PaymentMethodsViewModel }
             <FormField
               id="editExpiry"
               label={t('settings.cards.expiry')}
+              required
               error={editErrors.expiry?.message}
             >
               <Input id="editExpiry" {...cards.editForm.register('expiry')} />

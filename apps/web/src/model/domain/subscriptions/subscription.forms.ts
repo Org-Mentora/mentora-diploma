@@ -3,33 +3,69 @@ import type {
   ManualPaymentRequestDto,
   UpdatePaymentMethodRequestDto,
 } from '@mentora/contracts';
+import { format } from 'date-fns';
 import { z } from 'zod';
 
 const EXPIRY = /^(0[1-9]|1[0-2])\/(\d{2})$/;
 
+const passesLuhn = (digits: string): boolean => {
+  let sum = 0;
+  for (let index = 0; index < digits.length; index++) {
+    let digit = Number(digits[digits.length - 1 - index]);
+    if (index % 2 === 1) {
+      digit *= 2;
+      if (digit > 9) {
+        digit -= 9;
+      }
+    }
+    sum += digit;
+  }
+  return sum % 10 === 0;
+};
+
+const notExpired = (value: string): boolean => {
+  const match = EXPIRY.exec(value.trim());
+  if (!match) {
+    return true;
+  }
+  const now = new Date();
+  const year = 2000 + Number(match[2]);
+  const month = Number(match[1]);
+  return year > now.getFullYear() || (year === now.getFullYear() && month >= now.getMonth() + 1);
+};
+
+const expiry = z
+  .string()
+  .trim()
+  .regex(EXPIRY, 'validation.expiry')
+  .refine(notExpired, 'validation.cardExpired');
+
 export const cardFormSchema = z.object({
   holderName: z.string().trim().min(1, 'validation.required'),
-  cardNumber: z
-    .string()
-    .refine((value) => /^\d{12,19}$/.test(value.replace(/[\s-]/g, '')), 'validation.cardNumber'),
-  expiry: z.string().trim().regex(EXPIRY, 'validation.expiry'),
+  cardNumber: z.string().refine((value) => {
+    const digits = value.replace(/[\s-]/g, '');
+    return /^\d{13,19}$/.test(digits) && passesLuhn(digits);
+  }, 'validation.cardNumber'),
+  expiry,
   cvc: z
     .string()
     .trim()
-    .regex(/^\d{3,4}$/, '3 or 4 digits'),
+    .regex(/^\d{3,4}$/, 'validation.cvc'),
   makeDefault: z.boolean(),
 });
 
 export const editCardFormSchema = z.object({
   holderName: z.string().trim().min(1, 'validation.required'),
-  expiry: z.string().trim().regex(EXPIRY, 'validation.expiry'),
+  expiry,
 });
 
 export const manualPaymentFormSchema = z.object({
   amount: z.string().refine((value) => Number(value) > 0, 'validation.amountPaid'),
-  paidAt: z.iso.date('validation.paymentDate'),
+  paidAt: z.iso
+    .date('validation.paymentDate')
+    .refine((value) => value <= format(new Date(), 'yyyy-MM-dd'), 'validation.paymentFuture'),
   method: z.enum(['bank_transfer', 'cash', 'card', 'other']),
-  reference: z.string(),
+  reference: z.string().trim().max(120, 'validation.referenceLength'),
 });
 
 export type CardFormValues = z.infer<typeof cardFormSchema>;

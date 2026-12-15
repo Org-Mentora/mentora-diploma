@@ -98,6 +98,15 @@ const PATTERNS: [RegExp, (m: RegExpExecArray) => string][] = [
   ],
   [/^Patient is already (\w+)$/, () => 'El paciente ya tiene ese estado'],
   [/^The payment was declined: (.*)$/, (m) => `El pago fue rechazado: ${m[1]}`],
+  [
+    /^The (.+) plan costs ([\d.]+) (\w+); the amount is not enough$/,
+    (m) => `El plan ${m[1]} cuesta ${m[2]} ${m[3]}; el monto no alcanza`,
+  ],
+  [
+    /^Only payments made in the last (\d+) days, after the account was created, can be registered$/,
+    (m) =>
+      `Solo se pueden registrar pagos de los últimos ${m[1]} días, posteriores al alta de la cuenta`,
+  ],
   [/^(.*) '.*' was not found$/, () => 'No se encontró lo que buscabas'],
 ];
 

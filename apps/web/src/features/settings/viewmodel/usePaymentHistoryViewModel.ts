@@ -84,7 +84,7 @@ export function usePaymentHistoryViewModel(planPrice: number | null): PaymentHis
         setManualOpen(false);
       } catch (caught) {
         FormErrors.apply(manualForm, caught, {
-          fields: ['amount', 'paidAt'],
+          fields: ['amount', 'paidAt', 'reference'],
           fallback: t('settings.payments.failed'),
         });
       }
