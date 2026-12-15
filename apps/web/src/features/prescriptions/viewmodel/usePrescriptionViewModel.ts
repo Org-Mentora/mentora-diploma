@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { useParams } from 'react-router';
+import { ApiErrorAdapter, type UiError } from '@/model/api/ApiErrorAdapter';
 import {
   useGetCurrentProfessionalQuery,
   useGetLogoQuery,
@@ -14,6 +15,7 @@ export type { Letterhead };
 export interface PrescriptionViewModel {
   patientId: string;
   isLoading: boolean;
+  error: UiError | null;
   letterhead: Letterhead | null;
   patientName: string;
   patientDetail: string;
@@ -32,8 +34,16 @@ export function usePrescriptionViewModel(): PrescriptionViewModel {
   const feedback = useUserFeedback();
   const browser = useBrowserActions();
   const { patientId = '' } = useParams();
-  const { data: patient, isLoading: loadingPatient } = useGetPatientQuery({ id: patientId });
-  const { data: session, isLoading: loadingSession } = useGetCurrentProfessionalQuery();
+  const {
+    data: patient,
+    isLoading: loadingPatient,
+    error: patientError,
+  } = useGetPatientQuery({ id: patientId });
+  const {
+    data: session,
+    isLoading: loadingSession,
+    error: sessionError,
+  } = useGetCurrentProfessionalQuery();
   const { data: logo, isLoading: loadingLogo } = useGetLogoQuery();
   const [content, setContent] = useState('');
   const [isGenerating, setGenerating] = useState(false);
@@ -52,13 +62,14 @@ export function usePrescriptionViewModel(): PrescriptionViewModel {
   return {
     patientId,
     isLoading: loadingPatient || loadingSession || loadingLogo,
+    error: ApiErrorAdapter.toUiError(patientError ?? sessionError),
     letterhead,
     patientName: prescription?.patientName ?? '',
     patientDetail: prescription?.patientDetail ?? '',
     date: prescription?.date ?? '',
     content,
     setContent,
-    canGenerate: content.trim().length > 0,
+    canGenerate: prescription !== null && content.trim().length > 0,
     isGenerating,
     print: () => browser.print(),
     downloadPdf: async () => {

@@ -12,6 +12,21 @@ export function PrescriptionPage() {
   if (vm.isLoading) {
     return <p className="text-muted-foreground text-sm">{t('prescription.preparing')}</p>;
   }
+  if (vm.error) {
+    return (
+      <div className="grid gap-3">
+        <Link
+          to={`/patients/${vm.patientId}`}
+          className="flex items-center gap-1 text-muted-foreground text-sm hover:text-foreground"
+        >
+          <ArrowLeft className="size-4" /> {t('clinical.backToPatient')}
+        </Link>
+        <p role="alert" className="text-destructive text-sm">
+          {vm.error.message}
+        </p>
+      </div>
+    );
+  }
   const { letterhead } = vm;
 
   return (
