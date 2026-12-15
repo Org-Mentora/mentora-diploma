@@ -29,7 +29,7 @@ export function AppointmentDialog({ appointmentId, day, onClose }: AppointmentDi
 
   return (
     <Dialog open onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="sm:max-w-xl">
+      <DialogContent className="sm:max-w-2xl">
         <DialogHeader>
           <DialogTitle>{vm.isEdit ? t('agenda.appointment') : t('agenda.new')}</DialogTitle>
           <DialogDescription>

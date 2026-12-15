@@ -74,7 +74,7 @@ export function ClinicalRecordPanel({ patientId }: { patientId: string }) {
         open={vm.selectedId !== null}
         onOpenChange={(open) => !open && vm.closeConsultation()}
       >
-        <DialogContent className="sm:max-w-2xl">
+        <DialogContent className="sm:max-w-3xl">
           <DialogHeader>
             <DialogTitle>{vm.detail?.title ?? t('clinical.consultation')}</DialogTitle>
             <DialogDescription>{vm.detail?.typeLabel}</DialogDescription>
