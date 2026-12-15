@@ -85,6 +85,7 @@ export function NewConsultationPage() {
                 id="observations"
                 label={t('patients.profile.observations')}
                 className="sm:col-span-2"
+                error={errors.observations?.message}
               >
                 <Textarea id="observations" {...vm.form.register('observations')} />
               </FormField>

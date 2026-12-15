@@ -29,32 +29,37 @@ const required = z.string().trim().min(1, 'validation.required');
 
 export const patientFormSchema = z
   .object({
-    firstName: required,
-    lastName: required,
+    firstName: required.max(80, 'validation.tooLong'),
+    lastName: required.max(80, 'validation.tooLong'),
     dni: required.refine(
       (value) => /^\d{7,8}$/.test(value.replace(/[.\s-]/g, '')),
       'validation.dni',
     ),
-    birthDate: required.refine(
-      (value) => value <= format(new Date(), 'yyyy-MM-dd'),
-      'validation.birthDateFuture',
-    ),
+    birthDate: required
+      .refine((value) => value <= format(new Date(), 'yyyy-MM-dd'), 'validation.birthDateFuture')
+      .refine((value) => value === '' || value >= '1900-01-01', 'validation.birthDateRange'),
     gender: z
       .string()
       .refine(
         (value) => (PATIENT_GENDERS as readonly string[]).includes(value),
         'validation.selectOption',
       ),
-    phone: z.string().trim().min(6, 'validation.phone'),
+    phone: z.string().trim().min(6, 'validation.phone').max(30, 'validation.tooLong'),
     email: required.pipe(z.email('validation.email')),
-    address: z.string(),
-    healthInsurance: z.string(),
-    memberNumber: z.string(),
-    familyContactName: z.string(),
-    familyContactPhone: z.string(),
+    address: z.string().trim().max(200, 'validation.tooLong'),
+    healthInsurance: z.string().trim().max(120, 'validation.tooLong'),
+    memberNumber: z.string().trim().max(60, 'validation.tooLong'),
+    familyContactName: z.string().trim().max(120, 'validation.tooLong'),
+    familyContactPhone: z.string().trim().max(30, 'validation.tooLong'),
     debt: z.string().refine((v) => v === '' || Number(v) >= 0, 'validation.nonNegative'),
-    allergies: z.string().meta({ description: 'Comma separated' }),
-    observations: z.string(),
+    allergies: z
+      .string()
+      .refine((value) => {
+        const items = value.split(',').map((allergy) => allergy.trim());
+        return items.length <= 50 && items.every((allergy) => allergy.length <= 80);
+      }, 'validation.tooLong')
+      .meta({ description: 'Comma separated' }),
+    observations: z.string().trim().max(2000, 'validation.tooLong'),
   })
   .superRefine((values, ctx) => {
     const name = values.familyContactName.trim();

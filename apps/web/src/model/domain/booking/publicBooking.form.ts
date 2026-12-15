@@ -4,21 +4,23 @@ import { z } from 'zod';
 
 export const publicBookingSchema = z
   .object({
-    firstName: z.string().trim().min(1, 'validation.required'),
-    lastName: z.string().trim().min(1, 'validation.required'),
+    firstName: z.string().trim().min(1, 'validation.required').max(80, 'validation.tooLong'),
+    lastName: z.string().trim().min(1, 'validation.required').max(80, 'validation.tooLong'),
     dni: z.string().refine((v) => /^\d{7,8}$/.test(v.replace(/[.\s-]/g, '')), 'validation.dni'),
     birthDate: z
       .string()
       .refine(
         (v) => v === '' || v <= format(new Date(), 'yyyy-MM-dd'),
         'validation.birthDateFuture',
-      ),
+      )
+      .refine((v) => v === '' || v >= '1900-01-01', 'validation.birthDateRange'),
     phone: z
       .string()
       .trim()
-      .refine((v) => v === '' || v.length >= 6, 'validation.phone'),
+      .refine((v) => v === '' || v.length >= 6, 'validation.phone')
+      .refine((v) => v.length <= 40, 'validation.tooLong'),
     email: z.union([z.literal(''), z.email('validation.email')]),
-    reason: z.string().max(500),
+    reason: z.string().trim().max(500, 'validation.tooLong'),
     modality: z.enum(['in_person', 'virtual']),
     website: z.string(),
   })

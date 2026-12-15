@@ -14,12 +14,39 @@ function isErrorResponse(data: unknown): data is ErrorResponseDto {
   return typeof data === 'object' && data !== null && 'error' in data;
 }
 
+interface ValidationIssue {
+  path?: unknown;
+  code?: unknown;
+  origin?: unknown;
+}
+
+function firstIssue(details: unknown): ValidationIssue | undefined {
+  if (!Array.isArray(details)) {
+    return undefined;
+  }
+  const [issue] = details as unknown[];
+  return typeof issue === 'object' && issue !== null ? (issue as ValidationIssue) : undefined;
+}
+
 function fieldOf(details: unknown): string | undefined {
+  const issue = firstIssue(details);
+  if (issue) {
+    const [field] = Array.isArray(issue.path) ? issue.path : [];
+    return typeof field === 'string' ? field : undefined;
+  }
   if (typeof details === 'object' && details !== null && 'field' in details) {
     const { field } = details as { field: unknown };
     return typeof field === 'string' ? field : undefined;
   }
   return undefined;
+}
+
+function messageOf(code: string, message: string, details: unknown): string {
+  const issue = firstIssue(details);
+  if (code === 'VALIDATION_ERROR' && issue?.code === 'too_big' && issue.origin === 'string') {
+    return t('validation.tooLong');
+  }
+  return localizeServerMessage(message);
 }
 
 // Adapter
@@ -38,7 +65,7 @@ export class ApiErrorAdapter {
         const field = fieldOf(data.error.details);
         return {
           code: data.error.code,
-          message: localizeServerMessage(data.error.message),
+          message: messageOf(data.error.code, data.error.message, data.error.details),
           ...(field ? { field } : {}),
           ...(typeof status === 'number' ? { status } : {}),
         };

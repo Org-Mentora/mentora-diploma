@@ -21,12 +21,12 @@ export const loginFormSchema = z.object({
 });
 
 const profileShape = {
-  firstName: z.string().trim().min(1, 'validation.required'),
-  lastName: z.string().trim().min(1, 'validation.required'),
-  specialty: z.string().trim().min(1, 'validation.required'),
-  licenseNumber: z.string().trim().min(1, 'validation.required'),
-  email: z.email('validation.email'),
-  phone: z.string().trim().min(6, 'validation.phone'),
+  firstName: z.string().trim().min(1, 'validation.required').max(80, 'validation.tooLong'),
+  lastName: z.string().trim().min(1, 'validation.required').max(80, 'validation.tooLong'),
+  specialty: z.string().trim().min(1, 'validation.required').max(120, 'validation.tooLong'),
+  licenseNumber: z.string().trim().min(1, 'validation.required').max(40, 'validation.tooLong'),
+  email: z.email('validation.email').max(160, 'validation.tooLong'),
+  phone: z.string().trim().min(6, 'validation.phone').max(30, 'validation.tooLong'),
   offices: z
     .string()
     .refine((value) => AuthForms.offices(value).length <= 5, 'validation.offices')

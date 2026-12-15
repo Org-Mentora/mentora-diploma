@@ -25,7 +25,7 @@ export const bookingSettingsSchema = z.object({
   inPerson: z.boolean(),
   virtual: z.boolean(),
   weeklyHours: z.array(windowSchema).max(21),
-  instructions: z.string().max(1000),
+  instructions: z.string().trim().max(1000, 'validation.tooLong'),
 });
 
 export type BookingSettingsFormValues = z.infer<typeof bookingSettingsSchema>;

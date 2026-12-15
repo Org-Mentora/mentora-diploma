@@ -324,6 +324,8 @@ export const es: Messages = {
     time: 'Usá HH:mm',
     range: 'El fin debe ser posterior al inicio',
     birthDateFuture: 'La fecha de nacimiento no puede ser futura',
+    tooLong: 'Texto demasiado largo',
+    birthDateRange: 'Ingresá una fecha desde 1900',
     consultationFuture: 'La fecha de la consulta no puede ser futura',
     selectOption: 'Seleccioná una opción',
     familyContact: 'Completá el nombre y el teléfono',

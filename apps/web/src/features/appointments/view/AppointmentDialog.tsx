@@ -137,7 +137,12 @@ export function AppointmentDialog({ appointmentId, day, onClose }: AppointmentDi
               {...vm.form.register('fee')}
             />
           </FormField>
-          <FormField id="notes" label={t('agenda.notes')} className="sm:col-span-2">
+          <FormField
+            id="notes"
+            label={t('agenda.notes')}
+            className="sm:col-span-2"
+            error={errors.notes?.message}
+          >
             <Textarea id="notes" disabled={readOnly} {...vm.form.register('notes')} />
           </FormField>
         </form>

@@ -28,7 +28,19 @@ export interface PatientFormViewModel {
   submit: () => Promise<void>;
 }
 
-const SERVER_FIELDS = ['dni', 'birthDate', 'gender', 'phone', 'email'] as const;
+const SERVER_FIELDS = [
+  'firstName',
+  'lastName',
+  'dni',
+  'birthDate',
+  'gender',
+  'phone',
+  'email',
+  'address',
+  'healthInsurance',
+  'memberNumber',
+  'observations',
+] as const;
 
 interface Options {
   patientId?: string | undefined;
@@ -74,7 +86,7 @@ export function usePatientFormViewModel({ patientId, onSaved }: Options): Patien
       const uiError = ApiErrorAdapter.toUiError(caught);
       const field = SERVER_FIELDS.find((name) => name === uiError?.field);
       if (field && uiError) {
-        form.setError(field, { message: uiError.message });
+        form.setError(field, { message: uiError.message }, { shouldFocus: true });
       } else {
         setError(uiError);
       }

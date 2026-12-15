@@ -322,6 +322,8 @@ export const en = {
     time: 'Use HH:mm',
     range: 'The end must be after the start',
     birthDateFuture: 'The birth date cannot be in the future',
+    tooLong: 'Too long',
+    birthDateRange: 'Enter a date from 1900 onwards',
     consultationFuture: 'The consultation date cannot be in the future',
     selectOption: 'Select an option',
     familyContact: 'Complete both the name and the phone',

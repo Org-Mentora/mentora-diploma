@@ -19,7 +19,7 @@ export const appointmentFormSchema = z.object({
     ),
   type: z.enum(['first_visit', 'control', 'follow_up', 'medication', 'other']),
   modality: z.enum(['in_person', 'virtual']),
-  notes: z.string(),
+  notes: z.string().trim().max(1000, 'validation.tooLong'),
   fee: z
     .string()
     .refine((v) => v.trim() === '' || Number(v) >= 0, 'validation.fee')

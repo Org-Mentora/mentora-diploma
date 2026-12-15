@@ -161,6 +161,7 @@ export function PatientFormDialog({
                 label={t('patients.allergies')}
                 hint="patients.form.allergiesHint"
                 className="sm:col-span-2"
+                error={errors.allergies?.message}
               >
                 <Input id="allergies" {...form.register('allergies')} />
               </FormField>

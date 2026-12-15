@@ -41,7 +41,7 @@ const expiry = z
   .refine(notExpired, 'validation.cardExpired');
 
 export const cardFormSchema = z.object({
-  holderName: z.string().trim().min(1, 'validation.required'),
+  holderName: z.string().trim().min(1, 'validation.required').max(120, 'validation.tooLong'),
   cardNumber: z.string().refine((value) => {
     const digits = value.replace(/[\s-]/g, '');
     return /^\d{13,19}$/.test(digits) && passesLuhn(digits);
@@ -55,7 +55,7 @@ export const cardFormSchema = z.object({
 });
 
 export const editCardFormSchema = z.object({
-  holderName: z.string().trim().min(1, 'validation.required'),
+  holderName: z.string().trim().min(1, 'validation.required').max(120, 'validation.tooLong'),
   expiry,
 });
 

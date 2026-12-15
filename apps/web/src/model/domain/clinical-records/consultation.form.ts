@@ -3,11 +3,11 @@ import { format } from 'date-fns';
 import { z } from 'zod';
 
 const medicationSchema = z.object({
-  name: z.string().trim().min(1, 'validation.required'),
-  dose: z.string().trim().min(1, 'validation.required'),
-  frequency: z.string().trim().min(1, 'validation.required'),
-  duration: z.string().trim().min(1, 'validation.required'),
-  indications: z.string(),
+  name: z.string().trim().min(1, 'validation.required').max(120, 'validation.tooLong'),
+  dose: z.string().trim().min(1, 'validation.required').max(60, 'validation.tooLong'),
+  frequency: z.string().trim().min(1, 'validation.required').max(80, 'validation.tooLong'),
+  duration: z.string().trim().min(1, 'validation.required').max(80, 'validation.tooLong'),
+  indications: z.string().trim().max(500, 'validation.tooLong'),
 });
 
 export const consultationFormSchema = z.object({
@@ -19,9 +19,9 @@ export const consultationFormSchema = z.object({
       'validation.consultationFuture',
     ),
   type: z.enum(['in_person', 'virtual']),
-  reason: z.string().trim().min(1, 'validation.required'),
-  observations: z.string(),
-  evolution: z.string().trim().min(1, 'validation.required'),
+  reason: z.string().trim().min(1, 'validation.required').max(500, 'validation.tooLong'),
+  observations: z.string().trim().max(4000, 'validation.tooLong'),
+  evolution: z.string().trim().min(1, 'validation.required').max(8000, 'validation.tooLong'),
   diagnosis: z.object({ code: z.string(), name: z.string() }).nullable(),
   medications: z.array(medicationSchema),
 });
