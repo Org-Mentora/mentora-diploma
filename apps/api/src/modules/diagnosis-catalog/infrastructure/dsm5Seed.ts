@@ -4,111 +4,123 @@ export interface Dsm5SeedEntry {
   category: string;
 }
 
-const NEURODEVELOPMENTAL = 'Neurodevelopmental disorders';
-const PSYCHOTIC = 'Schizophrenia spectrum and other psychotic disorders';
-const BIPOLAR = 'Bipolar and related disorders';
-const DEPRESSIVE = 'Depressive disorders';
-const ANXIETY = 'Anxiety disorders';
-const OBSESSIVE = 'Obsessive-compulsive and related disorders';
-const TRAUMA = 'Trauma- and stressor-related disorders';
-const SOMATIC = 'Somatic symptom and related disorders';
-const EATING = 'Feeding and eating disorders';
-const SLEEP = 'Sleep-wake disorders';
-const SUBSTANCE = 'Substance-related and addictive disorders';
-const PERSONALITY = 'Personality disorders';
+const NEURODEVELOPMENTAL = 'Trastornos del desarrollo neurológico';
+const PSYCHOTIC = 'Espectro de la esquizofrenia y otros trastornos psicóticos';
+const BIPOLAR = 'Trastorno bipolar y trastornos relacionados';
+const DEPRESSIVE = 'Trastornos depresivos';
+const ANXIETY = 'Trastornos de ansiedad';
+const OBSESSIVE = 'Trastorno obsesivo-compulsivo y trastornos relacionados';
+const TRAUMA = 'Trastornos relacionados con traumas y factores de estrés';
+const SOMATIC = 'Trastorno de síntomas somáticos y trastornos relacionados';
+const EATING = 'Trastornos de la conducta alimentaria y de la ingesta de alimentos';
+const SLEEP = 'Trastornos del sueño-vigilia';
+const SUBSTANCE = 'Trastornos relacionados con sustancias y trastornos adictivos';
+const PERSONALITY = 'Trastornos de la personalidad';
 
 export const DSM5_SEED: readonly Dsm5SeedEntry[] = [
-  { code: 'F84.0', name: 'Autism spectrum disorder', category: NEURODEVELOPMENTAL },
+  { code: 'F84.0', name: 'Trastorno del espectro autista', category: NEURODEVELOPMENTAL },
   {
     code: 'F90.0',
-    name: 'Attention-deficit/hyperactivity disorder, predominantly inattentive presentation',
+    name: 'Trastorno por déficit de atención con hiperactividad, presentación predominante con falta de atención',
     category: NEURODEVELOPMENTAL,
   },
   {
     code: 'F90.1',
-    name: 'Attention-deficit/hyperactivity disorder, predominantly hyperactive/impulsive presentation',
+    name: 'Trastorno por déficit de atención con hiperactividad, presentación predominante hiperactiva/impulsiva',
     category: NEURODEVELOPMENTAL,
   },
   {
     code: 'F90.2',
-    name: 'Attention-deficit/hyperactivity disorder, combined presentation',
+    name: 'Trastorno por déficit de atención con hiperactividad, presentación combinada',
     category: NEURODEVELOPMENTAL,
   },
-  { code: 'F20.9', name: 'Schizophrenia', category: PSYCHOTIC },
-  { code: 'F20.81', name: 'Schizophreniform disorder', category: PSYCHOTIC },
-  { code: 'F22', name: 'Delusional disorder', category: PSYCHOTIC },
-  { code: 'F23', name: 'Brief psychotic disorder', category: PSYCHOTIC },
-  { code: 'F25.0', name: 'Schizoaffective disorder, bipolar type', category: PSYCHOTIC },
-  { code: 'F25.1', name: 'Schizoaffective disorder, depressive type', category: PSYCHOTIC },
+  { code: 'F20.9', name: 'Esquizofrenia', category: PSYCHOTIC },
+  { code: 'F20.81', name: 'Trastorno esquizofreniforme', category: PSYCHOTIC },
+  { code: 'F22', name: 'Trastorno delirante', category: PSYCHOTIC },
+  { code: 'F23', name: 'Trastorno psicótico breve', category: PSYCHOTIC },
+  { code: 'F25.0', name: 'Trastorno esquizoafectivo, tipo bipolar', category: PSYCHOTIC },
+  { code: 'F25.1', name: 'Trastorno esquizoafectivo, tipo depresivo', category: PSYCHOTIC },
   {
     code: 'F31.11',
-    name: 'Bipolar I disorder, current or most recent episode manic, mild',
+    name: 'Trastorno bipolar I, episodio actual o más reciente maníaco, leve',
     category: BIPOLAR,
   },
   {
     code: 'F31.31',
-    name: 'Bipolar I disorder, current or most recent episode depressed, mild',
+    name: 'Trastorno bipolar I, episodio actual o más reciente depresivo, leve',
     category: BIPOLAR,
   },
-  { code: 'F31.81', name: 'Bipolar II disorder', category: BIPOLAR },
-  { code: 'F34.0', name: 'Cyclothymic disorder', category: BIPOLAR },
-  { code: 'F32.0', name: 'Major depressive disorder, single episode, mild', category: DEPRESSIVE },
+  { code: 'F31.81', name: 'Trastorno bipolar II', category: BIPOLAR },
+  { code: 'F34.0', name: 'Trastorno ciclotímico', category: BIPOLAR },
+  {
+    code: 'F32.0',
+    name: 'Trastorno de depresión mayor, episodio único, leve',
+    category: DEPRESSIVE,
+  },
   {
     code: 'F32.1',
-    name: 'Major depressive disorder, single episode, moderate',
+    name: 'Trastorno de depresión mayor, episodio único, moderado',
     category: DEPRESSIVE,
   },
   {
     code: 'F32.2',
-    name: 'Major depressive disorder, single episode, severe',
+    name: 'Trastorno de depresión mayor, episodio único, grave',
     category: DEPRESSIVE,
   },
   {
     code: 'F33.0',
-    name: 'Major depressive disorder, recurrent episode, mild',
+    name: 'Trastorno de depresión mayor, episodio recurrente, leve',
     category: DEPRESSIVE,
   },
   {
     code: 'F33.1',
-    name: 'Major depressive disorder, recurrent episode, moderate',
+    name: 'Trastorno de depresión mayor, episodio recurrente, moderado',
     category: DEPRESSIVE,
   },
-  { code: 'F34.1', name: 'Persistent depressive disorder (dysthymia)', category: DEPRESSIVE },
-  { code: 'F32.81', name: 'Premenstrual dysphoric disorder', category: DEPRESSIVE },
-  { code: 'F93.0', name: 'Separation anxiety disorder', category: ANXIETY },
-  { code: 'F94.0', name: 'Selective mutism', category: ANXIETY },
-  { code: 'F40.218', name: 'Specific phobia, animal', category: ANXIETY },
-  { code: 'F40.10', name: 'Social anxiety disorder', category: ANXIETY },
-  { code: 'F41.0', name: 'Panic disorder', category: ANXIETY },
-  { code: 'F40.00', name: 'Agoraphobia', category: ANXIETY },
-  { code: 'F41.1', name: 'Generalized anxiety disorder', category: ANXIETY },
-  { code: 'F42.2', name: 'Obsessive-compulsive disorder', category: OBSESSIVE },
-  { code: 'F45.22', name: 'Body dysmorphic disorder', category: OBSESSIVE },
-  { code: 'F42.3', name: 'Hoarding disorder', category: OBSESSIVE },
-  { code: 'F63.3', name: 'Trichotillomania (hair-pulling disorder)', category: OBSESSIVE },
-  { code: 'F43.10', name: 'Posttraumatic stress disorder', category: TRAUMA },
-  { code: 'F43.0', name: 'Acute stress disorder', category: TRAUMA },
-  { code: 'F43.21', name: 'Adjustment disorder with depressed mood', category: TRAUMA },
-  { code: 'F43.22', name: 'Adjustment disorder with anxiety', category: TRAUMA },
+  { code: 'F34.1', name: 'Trastorno depresivo persistente (distimia)', category: DEPRESSIVE },
+  { code: 'F32.81', name: 'Trastorno disfórico premenstrual', category: DEPRESSIVE },
+  { code: 'F93.0', name: 'Trastorno de ansiedad por separación', category: ANXIETY },
+  { code: 'F94.0', name: 'Mutismo selectivo', category: ANXIETY },
+  { code: 'F40.218', name: 'Fobia específica, animal', category: ANXIETY },
+  { code: 'F40.10', name: 'Trastorno de ansiedad social', category: ANXIETY },
+  { code: 'F41.0', name: 'Trastorno de pánico', category: ANXIETY },
+  { code: 'F40.00', name: 'Agorafobia', category: ANXIETY },
+  { code: 'F41.1', name: 'Trastorno de ansiedad generalizada', category: ANXIETY },
+  { code: 'F42.2', name: 'Trastorno obsesivo-compulsivo', category: OBSESSIVE },
+  { code: 'F45.22', name: 'Trastorno dismórfico corporal', category: OBSESSIVE },
+  { code: 'F42.3', name: 'Trastorno de acumulación', category: OBSESSIVE },
+  { code: 'F63.3', name: 'Tricotilomanía (trastorno de arrancarse el pelo)', category: OBSESSIVE },
+  { code: 'F43.10', name: 'Trastorno de estrés postraumático', category: TRAUMA },
+  { code: 'F43.0', name: 'Trastorno de estrés agudo', category: TRAUMA },
   {
-    code: 'F43.23',
-    name: 'Adjustment disorder with mixed anxiety and depressed mood',
+    code: 'F43.21',
+    name: 'Trastorno de adaptación con estado de ánimo deprimido',
     category: TRAUMA,
   },
-  { code: 'F45.1', name: 'Somatic symptom disorder', category: SOMATIC },
-  { code: 'F45.21', name: 'Illness anxiety disorder', category: SOMATIC },
-  { code: 'F50.01', name: 'Anorexia nervosa, restricting type', category: EATING },
-  { code: 'F50.2', name: 'Bulimia nervosa', category: EATING },
-  { code: 'F50.81', name: 'Binge-eating disorder', category: EATING },
-  { code: 'F51.01', name: 'Insomnia disorder', category: SLEEP },
-  { code: 'F51.11', name: 'Hypersomnolence disorder', category: SLEEP },
-  { code: 'F10.20', name: 'Alcohol use disorder, moderate', category: SUBSTANCE },
-  { code: 'F12.20', name: 'Cannabis use disorder, moderate', category: SUBSTANCE },
-  { code: 'F17.200', name: 'Tobacco use disorder, moderate', category: SUBSTANCE },
-  { code: 'F60.0', name: 'Paranoid personality disorder', category: PERSONALITY },
-  { code: 'F60.2', name: 'Antisocial personality disorder', category: PERSONALITY },
-  { code: 'F60.3', name: 'Borderline personality disorder', category: PERSONALITY },
-  { code: 'F60.5', name: 'Obsessive-compulsive personality disorder', category: PERSONALITY },
-  { code: 'F60.6', name: 'Avoidant personality disorder', category: PERSONALITY },
-  { code: 'F60.81', name: 'Narcissistic personality disorder', category: PERSONALITY },
+  { code: 'F43.22', name: 'Trastorno de adaptación con ansiedad', category: TRAUMA },
+  {
+    code: 'F43.23',
+    name: 'Trastorno de adaptación con ansiedad mixta y estado de ánimo deprimido',
+    category: TRAUMA,
+  },
+  { code: 'F45.1', name: 'Trastorno de síntomas somáticos', category: SOMATIC },
+  { code: 'F45.21', name: 'Trastorno de ansiedad por enfermedad', category: SOMATIC },
+  { code: 'F50.01', name: 'Anorexia nerviosa, tipo restrictivo', category: EATING },
+  { code: 'F50.2', name: 'Bulimia nerviosa', category: EATING },
+  { code: 'F50.81', name: 'Trastorno de atracones', category: EATING },
+  { code: 'F51.01', name: 'Trastorno de insomnio', category: SLEEP },
+  { code: 'F51.11', name: 'Trastorno de hipersomnia', category: SLEEP },
+  { code: 'F10.20', name: 'Trastorno por consumo de alcohol, moderado', category: SUBSTANCE },
+  { code: 'F12.20', name: 'Trastorno por consumo de cannabis, moderado', category: SUBSTANCE },
+  { code: 'F17.200', name: 'Trastorno por consumo de tabaco, moderado', category: SUBSTANCE },
+  { code: 'F60.0', name: 'Trastorno de la personalidad paranoide', category: PERSONALITY },
+  { code: 'F60.2', name: 'Trastorno de la personalidad antisocial', category: PERSONALITY },
+  { code: 'F60.3', name: 'Trastorno de la personalidad límite', category: PERSONALITY },
+  {
+    code: 'F60.5',
+    name: 'Trastorno de la personalidad obsesivo-compulsiva',
+    category: PERSONALITY,
+  },
+  { code: 'F60.6', name: 'Trastorno de la personalidad evitativa', category: PERSONALITY },
+  { code: 'F60.81', name: 'Trastorno de la personalidad narcisista', category: PERSONALITY },
 ];

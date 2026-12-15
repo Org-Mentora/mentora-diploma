@@ -1077,9 +1077,9 @@ export interface components {
         DiagnosisCatalogEntryDto: {
             /** @example F41.1 */
             code: string;
-            /** @example Generalized anxiety disorder */
+            /** @example Trastorno de ansiedad generalizada */
             name: string;
-            /** @example Anxiety disorders */
+            /** @example Trastornos de ansiedad */
             category: string;
         };
         /** @description One page of consultations, newest first (CU-08) */

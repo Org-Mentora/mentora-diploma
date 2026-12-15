@@ -1315,11 +1315,11 @@
           },
           "name": {
             "type": "string",
-            "example": "Generalized anxiety disorder"
+            "example": "Trastorno de ansiedad generalizada"
           },
           "category": {
             "type": "string",
-            "example": "Anxiety disorders"
+            "example": "Trastornos de ansiedad"
           }
         },
         "required": [

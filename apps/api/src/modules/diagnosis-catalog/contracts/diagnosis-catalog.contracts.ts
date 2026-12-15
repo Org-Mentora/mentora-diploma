@@ -5,8 +5,8 @@ import { type ContractRegistry, moduleRoutes } from '#core/module/ContractRegist
 export const DiagnosisCatalogEntrySchema = z
   .object({
     code: z.string().meta({ example: 'F41.1' }),
-    name: z.string().meta({ example: 'Generalized anxiety disorder' }),
-    category: z.string().meta({ example: 'Anxiety disorders' }),
+    name: z.string().meta({ example: 'Trastorno de ansiedad generalizada' }),
+    category: z.string().meta({ example: 'Trastornos de ansiedad' }),
   })
   .meta({ id: 'DiagnosisCatalogEntryDto' });
 

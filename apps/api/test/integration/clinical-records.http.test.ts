@@ -25,14 +25,26 @@ describe('Clinical record API (CU-08, CU-09, CU-11, CU-12)', () => {
   it('CU-11 searches the read-only DSM-5 catalog by name or code', async () => {
     const byName = await agent
       .get('/api/diagnoses')
-      .query({ q: 'generalized anxiety' })
+      .query({ q: 'ansiedad generalizada' })
       .expect(200);
     const byCode = await agent.get('/api/diagnoses').query({ q: 'F32' }).expect(200);
 
     expect(byName.body.items).toEqual([
-      { code: 'F41.1', name: 'Generalized anxiety disorder', category: 'Anxiety disorders' },
+      {
+        code: 'F41.1',
+        name: 'Trastorno de ansiedad generalizada',
+        category: 'Trastornos de ansiedad',
+      },
     ]);
     expect(byCode.body.items.length).toBeGreaterThanOrEqual(3);
+  });
+
+  it('CU-11 finds a diagnosis whether or not the search has accents', async () => {
+    const plain = await agent.get('/api/diagnoses').query({ q: 'panico' }).expect(200);
+    const accented = await agent.get('/api/diagnoses').query({ q: 'PÁNICO' }).expect(200);
+
+    expect(plain.body.items.map((item: { code: string }) => item.code)).toEqual(['F41.0']);
+    expect(accented.body.items).toEqual(plain.body.items);
   });
 
   it('CU-08 an empty record is returned when there are no consultations', async () => {
@@ -66,7 +78,7 @@ describe('Clinical record API (CU-08, CU-09, CU-11, CU-12)', () => {
     expect(response.body).toMatchObject({
       reason: 'Persistent worry and insomnia',
       evolution: 'Reports improvement in sleep',
-      diagnosis: { code: 'F41.1', name: 'Generalized anxiety disorder' },
+      diagnosis: { code: 'F41.1', name: 'Trastorno de ansiedad generalizada' },
       medications: [{ name: 'Sertraline' }, { name: 'Clonazepam', indications: 'Only if needed' }],
     });
   });

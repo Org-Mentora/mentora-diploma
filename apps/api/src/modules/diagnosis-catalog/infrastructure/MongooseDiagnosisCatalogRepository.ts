@@ -12,6 +12,23 @@ function escapeRegex(term: string): string {
   return term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
 
+const ACCENTED: Record<string, string> = {
+  a: '[aáà]',
+  e: '[eéè]',
+  i: '[iíì]',
+  o: '[oóò]',
+  u: '[uúüù]',
+  n: '[nñ]',
+};
+
+function accentInsensitive(term: string): RegExp {
+  const plain = term.normalize('NFD').replace(/\p{Diacritic}/gu, '');
+  const source = escapeRegex(plain).replace(/[aeioun]/gi, (letter) => {
+    return ACCENTED[letter.toLowerCase()] ?? letter;
+  });
+  return new RegExp(source, 'i');
+}
+
 const BY_CATEGORY = new Keyset([
   { path: 'category', direction: 1 },
   { path: '_id', direction: 1 },
@@ -25,7 +42,7 @@ export class MongooseDiagnosisCatalogRepository implements DiagnosisCatalogRepos
       filter.category = criteria.category;
     }
     if (criteria.term) {
-      const pattern = new RegExp(escapeRegex(criteria.term), 'i');
+      const pattern = accentInsensitive(criteria.term);
       filter.$or = [{ name: pattern }, { _id: pattern }];
     }
     const { page } = criteria;

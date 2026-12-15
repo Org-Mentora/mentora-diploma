@@ -58,12 +58,26 @@ function inDays(days, hour, minute = 0) {
   return date.toISOString();
 }
 
+function laterToday() {
+  const hour = new Date(Date.now() - UTC_OFFSET_HOURS * 60 * 60 * 1000).getUTCHours() + 2;
+  if (hour > 19) {
+    return null;
+  }
+  return {
+    patient: 'carlos',
+    startsAt: inDays(0, hour),
+    durationMinutes: 45,
+    type: 'control',
+    modality: 'in_person',
+  };
+}
+
 const professional = {
   firstName: 'Laura',
   lastName: 'Gómez',
   email: EMAIL,
   phone: '+54 11 5555 0100',
-  specialty: 'Clinical Psychology',
+  specialty: 'Psicología clínica',
   licenseNumber: 'MN-48213',
   password: PASSWORD,
   offices: ['Av. Santa Fe 1234, 3° B, CABA', 'Av. Cabildo 2500, 1° A, CABA'],
@@ -82,9 +96,9 @@ const patients = [
     address: 'Av. Corrientes 3200, CABA',
     healthInsurance: 'OSDE',
     memberNumber: '61-123456-01',
-    familyContact: { name: 'María Pérez (sister)', phone: '11 5555 9876' },
-    allergies: ['Penicillin'],
-    observations: 'Prefers morning appointments.',
+    familyContact: { name: 'María Pérez (hermana)', phone: '11 5555 9876' },
+    allergies: ['Penicilina'],
+    observations: 'Prefiere turnos por la mañana.',
   },
   {
     key: 'lucia',
@@ -95,6 +109,7 @@ const patients = [
     gender: 'female',
     phone: '11 5555 2345',
     email: 'lucia.fernandez@example.com',
+    address: 'Av. Rivadavia 5400, 2° C, CABA',
     healthInsurance: 'Swiss Medical',
     memberNumber: '80-554433',
   },
@@ -107,10 +122,11 @@ const patients = [
     gender: 'male',
     phone: '11 5555 3456',
     email: 'martin.rodriguez@example.com',
+    address: 'Cramer 1850, CABA',
     healthInsurance: 'Galeno',
     memberNumber: 'G-998877',
     debt: 15000,
-    observations: 'Pending payment of two sessions.',
+    observations: 'Adeuda dos sesiones.',
   },
   {
     key: 'diego',
@@ -122,6 +138,7 @@ const patients = [
     phone: '11 5555 4567',
     email: 'diego.lopez@example.com',
     healthInsurance: 'PAMI',
+    memberNumber: '15-0987654-3',
   },
   {
     key: 'valentina',
@@ -132,6 +149,7 @@ const patients = [
     gender: 'female',
     phone: '11 5555 5678',
     email: 'valentina.garcia@example.com',
+    familyContact: { name: 'Roberto García (padre)', phone: '11 5555 1122' },
   },
   {
     key: 'carlos',
@@ -143,7 +161,8 @@ const patients = [
     phone: '11 5555 6789',
     email: 'carlos.sanchez@example.com',
     healthInsurance: 'Medifé',
-    allergies: ['Ibuprofen', 'Latex'],
+    memberNumber: 'MF-445566',
+    allergies: ['Ibuprofeno', 'Látex'],
   },
   {
     key: 'ana',
@@ -158,11 +177,11 @@ const patients = [
 ];
 
 const sertraline = {
-  name: 'Sertraline',
+  name: 'Sertralina',
   dose: '50 mg',
-  frequency: 'Once a day, morning',
-  duration: '90 days',
-  indications: 'Take after breakfast.',
+  frequency: 'Una vez al día, por la mañana',
+  duration: '90 días',
+  indications: 'Tomar después del desayuno.',
 };
 
 const consultations = {
@@ -170,24 +189,24 @@ const consultations = {
     {
       date: daysAgo(60),
       type: 'in_person',
-      reason: 'Persistent worry and trouble sleeping',
-      evolution: 'First assessment completed; treatment plan agreed.',
-      observations: 'Excessive worry about work for 8 months. Muscle tension.',
+      reason: 'Preocupación persistente y dificultad para dormir',
+      evolution: 'Primera evaluación realizada. Se acuerda el plan de tratamiento.',
+      observations: 'Preocupación excesiva por el trabajo desde hace 8 meses. Tensión muscular.',
       diagnosisCode: 'F41.1',
     },
     {
       date: daysAgo(30),
       type: 'in_person',
-      reason: 'Follow-up',
-      evolution: 'Partial improvement with breathing exercises. Starts medication.',
+      reason: 'Seguimiento',
+      evolution: 'Mejora parcial con ejercicios de respiración. Inicia medicación.',
       diagnosisCode: 'F41.1',
       medications: [sertraline],
     },
     {
       date: daysAgo(7),
       type: 'virtual',
-      reason: 'Medication control',
-      evolution: 'Good tolerance. Sleeps 7 hours. Keeps the dose.',
+      reason: 'Control de medicación',
+      evolution: 'Buena tolerancia. Duerme 7 horas. Se mantiene la dosis.',
       medications: [sertraline],
     },
   ],
@@ -195,23 +214,23 @@ const consultations = {
     {
       date: daysAgo(45, 11),
       type: 'in_person',
-      reason: 'Low mood and loss of interest',
-      evolution: 'First assessment completed; treatment plan agreed.',
-      observations: 'Symptoms for 3 months after a job loss.',
+      reason: 'Ánimo bajo y pérdida de interés',
+      evolution: 'Primera evaluación realizada. Se acuerda el plan de tratamiento.',
+      observations: 'Síntomas desde hace 3 meses, tras perder el trabajo.',
       diagnosisCode: 'F32.1',
     },
     {
       date: daysAgo(14, 11),
       type: 'virtual',
-      reason: 'Follow-up',
-      evolution: 'Resumed physical activity. Mood slightly better.',
+      reason: 'Seguimiento',
+      evolution: 'Retomó la actividad física. Ánimo levemente mejor.',
       diagnosisCode: 'F32.1',
       medications: [
         {
           name: 'Escitalopram',
           dose: '10 mg',
-          frequency: 'Once a day',
-          duration: '60 days',
+          frequency: 'Una vez al día',
+          duration: '60 días',
           indications: null,
         },
       ],
@@ -221,9 +240,9 @@ const consultations = {
     {
       date: daysAgo(20, 15),
       type: 'in_person',
-      reason: 'Nightmares after a car accident',
-      evolution: 'First assessment completed; treatment plan agreed.',
-      observations: 'Avoids driving. Hypervigilance.',
+      reason: 'Pesadillas después de un accidente de tránsito',
+      evolution: 'Primera evaluación realizada. Se acuerda el plan de tratamiento.',
+      observations: 'Evita manejar. Hipervigilancia.',
       diagnosisCode: 'F43.10',
     },
   ],
@@ -231,16 +250,16 @@ const consultations = {
     {
       date: daysAgo(10, 16),
       type: 'in_person',
-      reason: 'Intrusive thoughts and checking rituals',
-      evolution: 'First assessment completed; treatment plan agreed.',
+      reason: 'Pensamientos intrusivos y rituales de comprobación',
+      evolution: 'Primera evaluación realizada. Se acuerda el plan de tratamiento.',
       diagnosisCode: 'F42.2',
       medications: [
         {
-          name: 'Fluoxetine',
+          name: 'Fluoxetina',
           dose: '20 mg',
-          frequency: 'Once a day',
-          duration: '90 days',
-          indications: 'Avoid ibuprofen (allergy).',
+          frequency: 'Una vez al día',
+          duration: '90 días',
+          indications: 'Evitar ibuprofeno (alergia).',
         },
       ],
     },
@@ -249,14 +268,17 @@ const consultations = {
     {
       date: daysAgo(90, 9),
       type: 'in_person',
-      reason: 'Adjustment after retirement',
-      evolution: 'Goals reached. Discharged.',
+      reason: 'Adaptación después de la jubilación',
+      evolution: 'Objetivos cumplidos. Se otorga el alta.',
       diagnosisCode: 'F43.21',
     },
   ],
 };
 
+const today = laterToday();
+
 const appointments = [
+  ...(today ? [today] : []),
   {
     patient: 'juan',
     startsAt: inDays(1, 10),
@@ -291,7 +313,7 @@ const appointments = [
     durationMinutes: 30,
     type: 'medication',
     modality: 'in_person',
-    notes: 'Bring the latest blood test.',
+    notes: 'Traer el último análisis de sangre.',
   },
   {
     patient: 'ana',
@@ -385,7 +407,7 @@ async function seed() {
       { weekday, start: '09:00', end: '13:00' },
       { weekday, start: '14:00', end: '18:00' },
     ]),
-    instructions: 'Ground-floor office. Bring previous studies if you have them.',
+    instructions: 'Consultorio en planta baja. Si tenés estudios previos, traelos.',
   });
   const freeSlots = async () =>
     (await must(200, 'GET', `/booking/public/${booking.slug}/slots?days=14`)).days.filter(
@@ -401,7 +423,7 @@ async function seed() {
     email: 'sofia.martinez@example.com',
     startsAt: sofiaDay.slots.at(-1),
     modality: 'virtual',
-    reason: 'Anxiety before exams. Booked online without a phone number.',
+    reason: 'Ansiedad antes de los exámenes.',
   });
   const accepted = await must(200, 'POST', `/booking/requests/${sofiaRequest.id}/accept`, {
     type: 'first_visit',
@@ -418,7 +440,7 @@ async function seed() {
       email: 'paula.rios@example.com',
       startsAt: freeDay.slots[0],
       modality: 'virtual',
-      reason: 'First consultation for insomnia',
+      reason: 'Primera consulta por insomnio.',
     });
   }
 
