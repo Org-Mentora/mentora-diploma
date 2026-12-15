@@ -61,6 +61,13 @@ interface Options {
 const toOptions = <T extends string>(values: T[], label: (value: T) => string): Option[] =>
   values.map((value) => ({ value, label: label(value) }));
 
+const SERVER_FIELDS: Record<string, 'time' | 'durationMinutes' | 'fee' | 'patientId'> = {
+  startsAt: 'time',
+  durationMinutes: 'durationMinutes',
+  fee: 'fee',
+  patientId: 'patientId',
+};
+
 // ViewModel
 export function useAppointmentFormViewModel({
   appointmentId,
@@ -107,8 +114,9 @@ export function useAppointmentFormViewModel({
 
   const fail = (caught: unknown) => {
     const uiError = ApiErrorAdapter.toUiError(caught);
-    if (uiError?.status === 409 && uiError.field === 'startsAt') {
-      form.setError('time', { message: uiError.message });
+    const field = uiError?.field ? SERVER_FIELDS[uiError.field] : undefined;
+    if (uiError && field) {
+      form.setError(field, { message: uiError.message });
     } else {
       setError(uiError);
     }

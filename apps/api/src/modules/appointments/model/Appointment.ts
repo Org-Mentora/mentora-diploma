@@ -70,7 +70,7 @@ export class Appointment extends Entity<AppointmentProps> {
     return new Date(startsAt.getTime() + durationMinutes * MINUTE_MS);
   }
 
-  private static validateSlot(slot: AppointmentSlot, now: Date): void {
+  private static validateSlot(slot: AppointmentSlot, now: Date, checkPast = true): void {
     const { durationMinutes } = slot;
     if (
       !Number.isInteger(durationMinutes) ||
@@ -88,7 +88,7 @@ export class Appointment extends Entity<AppointmentProps> {
     ) {
       throw new ValidationError('The fee must be a positive amount', { field: 'fee' });
     }
-    if (slot.startsAt.getTime() < now.getTime()) {
+    if (checkPast && slot.startsAt.getTime() < now.getTime()) {
       throw new ValidationError('Appointments cannot be scheduled in the past', {
         field: 'startsAt',
       });
@@ -97,8 +97,8 @@ export class Appointment extends Entity<AppointmentProps> {
 
   reschedule(slot: AppointmentSlot, now: Date): void {
     this.assertScheduled();
-    Appointment.validateSlot(slot, now);
     const moved = slot.startsAt.getTime() !== this.props.startsAt.getTime();
+    Appointment.validateSlot(slot, now, moved);
     this.props = {
       ...this.props,
       ...slot,

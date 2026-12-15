@@ -292,7 +292,7 @@ export const es: Messages = {
   validation: {
     required: 'Obligatorio',
     selectPatient: 'Elegí un paciente',
-    duration: 'Entre 10 y 240 minutos',
+    duration: 'Minutos enteros entre 10 y 240',
     dni: 'El DNI tiene 7 u 8 dígitos',
     email: 'Ingresá un email válido',
     nonNegative: 'Debe ser cero o más',

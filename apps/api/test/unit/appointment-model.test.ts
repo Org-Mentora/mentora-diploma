@@ -50,4 +50,19 @@ describe('Appointment (CU-10)', () => {
     expect(() => schedule(startsAt, duration)).toThrow(ValidationError);
     expect(() => schedule(startsAt, duration)).toThrow(message);
   });
+
+  it('edits notes and fee of a past appointment but cannot move it into the past', () => {
+    const appointment = schedule('2030-01-02T10:00:00Z');
+    const later = new Date('2030-01-03T08:00:00.000Z');
+
+    appointment.reschedule(
+      { ...slot('2030-01-02T10:00:00Z'), notes: 'Paid in cash', fee: 30000 },
+      later,
+    );
+    expect(appointment.notes).toBe('Paid in cash');
+    expect(appointment.fee).toBe(30000);
+    expect(() => appointment.reschedule(slot('2030-01-02T11:00:00Z'), later)).toThrow(
+      'in the past',
+    );
+  });
 });

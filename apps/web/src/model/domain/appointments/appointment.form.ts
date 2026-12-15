@@ -12,7 +12,10 @@ export const appointmentFormSchema = z.object({
   time: z.string().regex(/^\d{2}:\d{2}$/, 'validation.required'),
   durationMinutes: z
     .string()
-    .refine((v) => Number(v) >= 10 && Number(v) <= 240, 'validation.duration'),
+    .refine(
+      (v) => Number.isInteger(Number(v)) && Number(v) >= 10 && Number(v) <= 240,
+      'validation.duration',
+    ),
   type: z.enum(['first_visit', 'control', 'follow_up', 'medication', 'other']),
   modality: z.enum(['in_person', 'virtual']),
   notes: z.string(),

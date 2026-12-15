@@ -64,6 +64,7 @@ export function AppointmentDialog({ appointmentId, day, onClose }: AppointmentDi
                 label={t('agenda.patient')}
                 className="sm:col-span-2"
                 error={errors.patientId?.message}
+                required
               >
                 <NativeSelect
                   id="patientId"
@@ -79,16 +80,17 @@ export function AppointmentDialog({ appointmentId, day, onClose }: AppointmentDi
               </FormField>
             </>
           )}
-          <FormField id="date" label={t('agenda.date')} error={errors.date?.message}>
+          <FormField id="date" label={t('agenda.date')} error={errors.date?.message} required>
             <Input id="date" type="date" disabled={readOnly} {...vm.form.register('date')} />
           </FormField>
-          <FormField id="time" label={t('agenda.time')} error={errors.time?.message}>
+          <FormField id="time" label={t('agenda.time')} error={errors.time?.message} required>
             <Input id="time" type="time" disabled={readOnly} {...vm.form.register('time')} />
           </FormField>
           <FormField
             id="durationMinutes"
             label={t('agenda.duration')}
             error={errors.durationMinutes?.message}
+            required
           >
             <Input
               id="durationMinutes"
@@ -100,7 +102,7 @@ export function AppointmentDialog({ appointmentId, day, onClose }: AppointmentDi
               {...vm.form.register('durationMinutes')}
             />
           </FormField>
-          <FormField id="type" label={t('agenda.consultationType')}>
+          <FormField id="type" label={t('agenda.consultationType')} required>
             <NativeSelect id="type" disabled={readOnly} {...vm.form.register('type')}>
               {vm.typeOptions.map((option) => (
                 <option key={option.value} value={option.value}>
@@ -109,7 +111,7 @@ export function AppointmentDialog({ appointmentId, day, onClose }: AppointmentDi
               ))}
             </NativeSelect>
           </FormField>
-          <FormField id="modality" label={t('agenda.modalityLabel')}>
+          <FormField id="modality" label={t('agenda.modalityLabel')} required>
             <NativeSelect id="modality" disabled={readOnly} {...vm.form.register('modality')}>
               {vm.modalityOptions.map((option) => (
                 <option key={option.value} value={option.value}>

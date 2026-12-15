@@ -290,7 +290,7 @@ export const en = {
   validation: {
     required: 'Required',
     selectPatient: 'Select a patient',
-    duration: 'Between 10 and 240 minutes',
+    duration: 'Whole minutes between 10 and 240',
     dni: 'DNI must have 7 or 8 digits',
     email: 'Enter a valid email',
     nonNegative: 'Must be zero or more',
