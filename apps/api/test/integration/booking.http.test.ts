@@ -258,4 +258,17 @@ describe('User audit trail', () => {
     ]);
     expect(next.body.nextCursor).toBeNull();
   });
+
+  it("never shows another professional's activity", async () => {
+    const laura = await t.loggedInAgent();
+    const pedro = await t.loggedInAgent();
+    await laura
+      .post('/api/patients')
+      .send(TestApp.patient({ firstName: 'Ana', lastName: 'Ruiz', dni: '30111223' }))
+      .expect(201);
+
+    const { body } = await pedro.get('/api/audit/events?category=patient').expect(200);
+
+    expect(body.items).toEqual([]);
+  });
 });
