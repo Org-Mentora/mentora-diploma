@@ -53,7 +53,10 @@ export class TestApp {
   static async start(): Promise<TestApp> {
     AppConfig.resetInstance();
     OpenApiRegistry.resetInstance();
-    const mongo = await MongoMemoryReplSet.create({ replSet: { count: 1 } });
+    const mongo = await MongoMemoryReplSet.create({
+      replSet: { count: 1 },
+      instanceOpts: [{ launchTimeout: 60_000 }],
+    });
     await MongoConnection.getInstance().connect(mongo.getUri());
 
     const clock = new MutableClock(TestApp.START);

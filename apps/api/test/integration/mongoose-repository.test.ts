@@ -59,7 +59,10 @@ describe('MongooseRepository adapter', () => {
   const repository = new MongooseNoteRepository(context);
 
   beforeAll(async () => {
-    mongo = await MongoMemoryReplSet.create({ replSet: { count: 1 } });
+    mongo = await MongoMemoryReplSet.create({
+      replSet: { count: 1 },
+      instanceOpts: [{ launchTimeout: 60_000 }],
+    });
     await connection.connect(mongo.getUri());
     await NoteModel.createCollection();
   });
