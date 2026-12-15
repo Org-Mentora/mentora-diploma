@@ -213,12 +213,14 @@ describe('API on in-memory adapters (dependency inversion)', () => {
     await agent.post('/api/auth/register').send(TestApp.professional()).expect(201);
     const { body } = await agent
       .post('/api/patients')
-      .send({
-        firstName: 'Lucía',
-        lastName: 'Fernández',
-        dni: '28111222',
-        phone: '+54 11 5555 0000',
-      })
+      .send(
+        TestApp.patient({
+          firstName: 'Lucía',
+          lastName: 'Fernández',
+          dni: '28111222',
+          phone: '+54 11 5555 0000',
+        }),
+      )
       .expect(201);
     patientId = body.id;
   });
@@ -252,6 +254,7 @@ describe('API on in-memory adapters (dependency inversion)', () => {
         date: '2030-01-01T10:00:00.000Z',
         type: 'in_person',
         reason: 'Persistent worry',
+        evolution: 'Stable',
         diagnosisCode: 'f41.1',
       })
       .expect(201);

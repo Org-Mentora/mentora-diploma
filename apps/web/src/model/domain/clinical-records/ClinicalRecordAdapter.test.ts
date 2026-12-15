@@ -1,7 +1,7 @@
 import type { ConsultationDto } from '@mentora/contracts';
 import { describe, expect, it } from 'vitest';
 import { ClinicalRecordAdapter } from './ClinicalRecordAdapter';
-import { ConsultationForm, emptyMedication } from './consultation.form';
+import { ConsultationForm, consultationFormSchema, emptyMedication } from './consultation.form';
 
 describe('ClinicalRecordAdapter (CU-08)', () => {
   it('summarizes consultations for the timeline', () => {
@@ -64,7 +64,7 @@ describe('ConsultationForm (CU-09)', () => {
     const request = ConsultationForm.toRequest({
       ...ConsultationForm.defaults(new Date(2030, 0, 5, 15, 0)),
       reason: ' Anxiety ',
-      evolution: '',
+      evolution: ' Better sleep ',
       diagnosis: { code: 'F41.1', name: 'GAD' },
       medications: [
         {
@@ -80,9 +80,22 @@ describe('ConsultationForm (CU-09)', () => {
     expect(request).toMatchObject({
       date: new Date(2030, 0, 5, 15, 0).toISOString(),
       reason: 'Anxiety',
-      evolution: null,
+      evolution: 'Better sleep',
       diagnosisCode: 'F41.1',
       medications: [{ name: 'Sertraline', indications: null }],
     });
+  });
+
+  it('requires the evolution and rejects future consultation dates', () => {
+    const valid = {
+      ...ConsultationForm.defaults(new Date()),
+      reason: 'Control',
+      evolution: 'Stable',
+    };
+    expect(consultationFormSchema.safeParse(valid).success).toBe(true);
+    const messages = (values: Record<string, string>) =>
+      consultationFormSchema.safeParse({ ...valid, ...values }).error?.issues.map((i) => i.message);
+    expect(messages({ evolution: ' ' })).toEqual(['validation.required']);
+    expect(messages({ date: '2999-01-01T10:00' })).toEqual(['validation.consultationFuture']);
   });
 });

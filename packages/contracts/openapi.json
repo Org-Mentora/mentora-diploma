@@ -1110,36 +1110,29 @@
           },
           "dni": {
             "type": "string",
-            "minLength": 7,
-            "maxLength": 12,
             "example": "30123456"
           },
           "birthDate": {
-            "type": [
-              "string",
-              "null"
-            ],
+            "type": "string",
             "format": "date"
           },
           "gender": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "maxLength": 40
+            "type": "string",
+            "enum": [
+              "female",
+              "male",
+              "non_binary",
+              "other",
+              "undisclosed"
+            ]
           },
           "phone": {
-            "type": [
-              "string",
-              "null"
-            ],
+            "type": "string",
+            "minLength": 6,
             "maxLength": 30
           },
           "email": {
-            "type": [
-              "string",
-              "null"
-            ],
+            "type": "string",
             "format": "email"
           },
           "address": {
@@ -1197,7 +1190,11 @@
         "required": [
           "firstName",
           "lastName",
-          "dni"
+          "dni",
+          "birthDate",
+          "gender",
+          "phone",
+          "email"
         ]
       },
       "PatientSummaryPageDto": {
@@ -1574,10 +1571,8 @@
             "maxLength": 4000
           },
           "evolution": {
-            "type": [
-              "string",
-              "null"
-            ],
+            "type": "string",
+            "minLength": 1,
             "maxLength": 8000
           },
           "diagnosisCode": {
@@ -1598,7 +1593,8 @@
         "required": [
           "date",
           "type",
-          "reason"
+          "reason",
+          "evolution"
         ]
       },
       "MedicationInputDto": {

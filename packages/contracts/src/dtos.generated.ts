@@ -1035,11 +1035,12 @@ export interface components {
             /** @example 30123456 */
             dni: string;
             /** Format: date */
-            birthDate?: string | null;
-            gender?: string | null;
-            phone?: string | null;
+            birthDate: string;
+            /** @enum {string} */
+            gender: "female" | "male" | "non_binary" | "other" | "undisclosed";
+            phone: string;
             /** Format: email */
-            email?: string | null;
+            email: string;
             address?: string | null;
             healthInsurance?: string | null;
             memberNumber?: string | null;
@@ -1146,7 +1147,7 @@ export interface components {
             type: "in_person" | "virtual";
             reason: string;
             observations?: string | null;
-            evolution?: string | null;
+            evolution: string;
             diagnosisCode?: string | null;
             medications?: components["schemas"]["MedicationInputDto"][];
         };

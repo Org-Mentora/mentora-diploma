@@ -14,7 +14,8 @@ describe('Patients API (CU-04..CU-07)', () => {
     await t.stop();
   });
 
-  const create = (body: Record<string, unknown>) => agent.post('/api/patients').send(body);
+  const create = (body: Record<string, unknown>) =>
+    agent.post('/api/patients').send(TestApp.patient(body));
 
   it('CU-04 registers a patient with only names and DNI, as active', async () => {
     const response = await create({ firstName: 'Lucía', lastName: 'Fernández', dni: '28.111.222' });
@@ -54,7 +55,7 @@ describe('Patients API (CU-04..CU-07)', () => {
     for (let i = 0; i < 5; i += 1) {
       await other
         .post('/api/patients')
-        .send({ firstName: 'Page', lastName: `Patient ${i}`, dni: `4100000${i}` })
+        .send(TestApp.patient({ firstName: 'Page', lastName: `Patient ${i}`, dni: `4100000${i}` }))
         .expect(201);
     }
 
@@ -95,18 +96,20 @@ describe('Patients API (CU-04..CU-07)', () => {
   it('CU-06 updates personal, administrative and clinical data', async () => {
     const { body: patient } = await create({ firstName: 'Old', lastName: 'Name', dni: '25999888' });
 
-    const response = await agent.put(`/api/patients/${patient.id}`).send({
-      firstName: 'New',
-      lastName: 'Name',
-      dni: '25999888',
-      birthDate: '1985-03-20',
-      phone: '+54 11 4444 1111',
-      healthInsurance: 'OSDE',
-      memberNumber: '123-45',
-      familyContact: { name: 'María Name', phone: '+54 11 4444 2222' },
-      debt: 1500,
-      allergies: ['Penicillin'],
-    });
+    const response = await agent.put(`/api/patients/${patient.id}`).send(
+      TestApp.patient({
+        firstName: 'New',
+        lastName: 'Name',
+        dni: '25999888',
+        birthDate: '1985-03-20',
+        phone: '+54 11 4444 1111',
+        healthInsurance: 'OSDE',
+        memberNumber: '123-45',
+        familyContact: { name: 'María Name', phone: '+54 11 4444 2222' },
+        debt: 1500,
+        allergies: ['Penicillin'],
+      }),
+    );
 
     expect(response.status).toBe(200);
     expect(response.body).toMatchObject({
@@ -117,6 +120,19 @@ describe('Patients API (CU-04..CU-07)', () => {
       allergies: ['Penicillin'],
       debt: 1500,
     });
+  });
+
+  it('CU-04 requires birth date, gender, phone and email, and rejects invalid values', async () => {
+    const base = { firstName: 'Req', lastName: 'Fields', dni: '26111222' };
+    for (const missing of ['birthDate', 'gender', 'phone', 'email']) {
+      const body: Record<string, unknown> = TestApp.patient(base);
+      delete body[missing];
+      await agent.post('/api/patients').send(body).expect(400);
+    }
+    await create({ ...base, gender: 'Male' }).expect(400);
+    await create({ ...base, dni: '1234567890' }).expect(400);
+    await create({ ...base, birthDate: '2999-01-01' }).expect(400);
+    await create(base).expect(201);
   });
 
   it('CU-07 discharges and reactivates a patient; inactive cannot be set manually', async () => {
@@ -151,7 +167,7 @@ describe('Patients API (CU-04..CU-07)', () => {
     expect((await other.get('/api/patients').expect(200)).body.items).toEqual([]);
     await other
       .post('/api/patients')
-      .send({ firstName: 'Same', lastName: 'Dni', dni: '31222333' })
+      .send(TestApp.patient({ firstName: 'Same', lastName: 'Dni', dni: '31222333' }))
       .expect(201);
   });
 

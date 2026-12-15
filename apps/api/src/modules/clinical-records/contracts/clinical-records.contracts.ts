@@ -106,7 +106,7 @@ export const RegisterConsultationRequestSchema = z
     type: ConsultationTypeSchema,
     reason: z.string().trim().min(1).max(500),
     observations: z.string().trim().max(4000).nullable().optional(),
-    evolution: z.string().trim().max(8000).nullable().optional(),
+    evolution: z.string().trim().min(1).max(8000),
     diagnosisCode: z.string().trim().max(10).nullable().optional(),
     medications: z.array(MedicationInputSchema).max(20).optional(),
   })

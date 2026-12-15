@@ -123,7 +123,7 @@ describe('Consultation fees and earnings', () => {
     agent = await t.loggedInAgent();
     const { body } = await agent
       .post('/api/patients')
-      .send({ firstName: 'Tomás', lastName: 'Silva', dni: '36777888' })
+      .send(TestApp.patient({ firstName: 'Tomás', lastName: 'Silva', dni: '36777888' }))
       .expect(201);
     patientId = body.id;
   });
@@ -212,7 +212,7 @@ describe('User audit trail', () => {
     await agent
       .post('/api/patients')
       .set('User-Agent', 'audit-test')
-      .send({ firstName: 'Ana', lastName: 'Ruiz', dni: '30111222' })
+      .send(TestApp.patient({ firstName: 'Ana', lastName: 'Ruiz', dni: '30111222' }))
       .expect(201);
 
     const { body } = await agent.get('/api/audit/events').expect(200);

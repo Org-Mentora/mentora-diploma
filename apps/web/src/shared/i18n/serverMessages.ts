@@ -14,6 +14,7 @@ const ES: Record<string, string> = {
   'Authentication is required': 'Tenés que iniciar sesión',
   'Choose a plan before registering a payment': 'Elegí un plan antes de registrar un pago',
   'DNI must have 7 or 8 digits': 'El DNI tiene 7 u 8 dígitos',
+  'Birth date cannot be in the future': 'La fecha de nacimiento no puede ser futura',
   'Dates use the YYYY-MM-DD format': 'Las fechas usan el formato AAAA-MM-DD',
   'Debt cannot be negative': 'La deuda no puede ser negativa',
   'Each time range must fit at least one slot':
@@ -40,6 +41,8 @@ const ES: Record<string, string> = {
   'The card is expired': 'La tarjeta está vencida',
   'The card number is not valid': 'El número de tarjeta no es válido',
   'The consultation reason is required': 'El motivo de consulta es obligatorio',
+  'The evolution is required': 'La evolución es obligatoria',
+  'The consultation date cannot be in the future': 'La fecha de la consulta no puede ser futura',
   'The current password is incorrect': 'La contraseña actual es incorrecta',
   'The email is not valid': 'El email no es válido',
   'The fee must be a positive amount': 'El honorario debe ser un monto positivo',

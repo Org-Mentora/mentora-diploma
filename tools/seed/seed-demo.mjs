@@ -76,7 +76,7 @@ const patients = [
     lastName: 'Pérez',
     dni: '30123456',
     birthDate: '1985-03-12',
-    gender: 'Male',
+    gender: 'male',
     phone: '11 5555 1234',
     email: 'juan.perez@example.com',
     address: 'Av. Corrientes 3200, CABA',
@@ -92,7 +92,7 @@ const patients = [
     lastName: 'Fernández',
     dni: '33222111',
     birthDate: '1992-07-04',
-    gender: 'Female',
+    gender: 'female',
     phone: '11 5555 2345',
     email: 'lucia.fernandez@example.com',
     healthInsurance: 'Swiss Medical',
@@ -104,22 +104,13 @@ const patients = [
     lastName: 'Rodríguez',
     dni: '28111222',
     birthDate: '1979-11-30',
-    gender: 'Male',
+    gender: 'male',
     phone: '11 5555 3456',
+    email: 'martin.rodriguez@example.com',
     healthInsurance: 'Galeno',
     memberNumber: 'G-998877',
     debt: 15000,
     observations: 'Pending payment of two sessions.',
-  },
-  {
-    key: 'sofia',
-    firstName: 'Sofía',
-    lastName: 'Martínez',
-    dni: '40123987',
-    birthDate: '2001-01-15',
-    gender: 'Female',
-    email: 'sofia.martinez@example.com',
-    observations: 'No phone: messages fall back to email.',
   },
   {
     key: 'diego',
@@ -127,8 +118,9 @@ const patients = [
     lastName: 'López',
     dni: '25987654',
     birthDate: '1970-05-20',
-    gender: 'Male',
+    gender: 'male',
     phone: '11 5555 4567',
+    email: 'diego.lopez@example.com',
     healthInsurance: 'PAMI',
   },
   {
@@ -137,7 +129,7 @@ const patients = [
     lastName: 'García',
     dni: '38555444',
     birthDate: '1995-09-09',
-    gender: 'Female',
+    gender: 'female',
     phone: '11 5555 5678',
     email: 'valentina.garcia@example.com',
   },
@@ -147,12 +139,22 @@ const patients = [
     lastName: 'Sánchez',
     dni: '31444555',
     birthDate: '1988-02-02',
-    gender: 'Male',
+    gender: 'male',
     phone: '11 5555 6789',
+    email: 'carlos.sanchez@example.com',
     healthInsurance: 'Medifé',
     allergies: ['Ibuprofen', 'Latex'],
   },
-  { key: 'ana', firstName: 'Ana', lastName: 'Romero', dni: '42111999', phone: '11 5555 7890' },
+  {
+    key: 'ana',
+    firstName: 'Ana',
+    lastName: 'Romero',
+    dni: '42111999',
+    birthDate: '1999-04-22',
+    gender: 'undisclosed',
+    phone: '11 5555 7890',
+    email: 'ana.romero@example.com',
+  },
 ];
 
 const sertraline = {
@@ -169,6 +171,7 @@ const consultations = {
       date: daysAgo(60),
       type: 'in_person',
       reason: 'Persistent worry and trouble sleeping',
+      evolution: 'First assessment completed; treatment plan agreed.',
       observations: 'Excessive worry about work for 8 months. Muscle tension.',
       diagnosisCode: 'F41.1',
     },
@@ -193,6 +196,7 @@ const consultations = {
       date: daysAgo(45, 11),
       type: 'in_person',
       reason: 'Low mood and loss of interest',
+      evolution: 'First assessment completed; treatment plan agreed.',
       observations: 'Symptoms for 3 months after a job loss.',
       diagnosisCode: 'F32.1',
     },
@@ -218,6 +222,7 @@ const consultations = {
       date: daysAgo(20, 15),
       type: 'in_person',
       reason: 'Nightmares after a car accident',
+      evolution: 'First assessment completed; treatment plan agreed.',
       observations: 'Avoids driving. Hypervigilance.',
       diagnosisCode: 'F43.10',
     },
@@ -227,6 +232,7 @@ const consultations = {
       date: daysAgo(10, 16),
       type: 'in_person',
       reason: 'Intrusive thoughts and checking rituals',
+      evolution: 'First assessment completed; treatment plan agreed.',
       diagnosisCode: 'F42.2',
       medications: [
         {
@@ -271,13 +277,6 @@ const appointments = [
     durationMinutes: 60,
     type: 'follow_up',
     modality: 'in_person',
-  },
-  {
-    patient: 'sofia',
-    startsAt: inDays(3, 9),
-    durationMinutes: 60,
-    type: 'first_visit',
-    modality: 'virtual',
   },
   {
     patient: 'valentina',
@@ -388,8 +387,28 @@ async function seed() {
     ]),
     instructions: 'Ground-floor office. Bring previous studies if you have them.',
   });
-  const slots = await must(200, 'GET', `/booking/public/${booking.slug}/slots?days=14`);
-  const freeDay = slots.days.findLast((day) => day.slots.length > 0);
+  const freeSlots = async () =>
+    (await must(200, 'GET', `/booking/public/${booking.slug}/slots?days=14`)).days.filter(
+      (day) => day.slots.length > 0,
+    );
+
+  const sofiaDay = (await freeSlots()).at(-1);
+  const sofiaRequest = await must(201, 'POST', `/booking/public/${booking.slug}/requests`, {
+    firstName: 'Sofía',
+    lastName: 'Martínez',
+    dni: '40123987',
+    birthDate: '2001-01-15',
+    email: 'sofia.martinez@example.com',
+    startsAt: sofiaDay.slots.at(-1),
+    modality: 'virtual',
+    reason: 'Anxiety before exams. Booked online without a phone number.',
+  });
+  const accepted = await must(200, 'POST', `/booking/requests/${sofiaRequest.id}/accept`, {
+    type: 'first_visit',
+  });
+  ids.sofia = (await must(200, 'GET', `/appointments/${accepted.appointmentId}`)).patientId;
+
+  const freeDay = (await freeSlots()).at(-1);
   if (freeDay) {
     await must(201, 'POST', `/booking/public/${booking.slug}/requests`, {
       firstName: 'Paula',
@@ -404,8 +423,8 @@ async function seed() {
   }
 
   console.log(
-    `seed: ${patients.length} patients, ${consultationCount} consultations, ` +
-      `${appointments.length} appointments (1 cancelled), 1 virtual meeting, 1 card, ` +
+    `seed: ${Object.keys(ids).length} patients, ${consultationCount} consultations, ` +
+      `${appointments.length + 1} appointments (1 cancelled), 1 virtual meeting, 1 card, ` +
       `fees, online booking at /book/${booking.slug} with ${freeDay ? 1 : 0} pending request`,
   );
   console.log(`seed: log in with ${EMAIL} / ${PASSWORD}`);

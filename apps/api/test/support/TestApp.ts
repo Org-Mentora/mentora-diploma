@@ -113,6 +113,24 @@ export class TestApp {
     };
   }
 
+  static patient(overrides: Record<string, unknown> = {}) {
+    return {
+      birthDate: '1990-06-15',
+      gender: 'female',
+      phone: '+54 11 5555 1111',
+      email: 'patient@example.com',
+      ...overrides,
+    };
+  }
+
+  async clearPatientContact(patientId: string, fields: ('phone' | 'email')[]): Promise<string> {
+    const unset = Object.fromEntries(fields.map((field) => [field, null]));
+    await mongoose.connection
+      .collection('patients')
+      .updateOne({ _id: patientId as never }, { $set: unset });
+    return patientId;
+  }
+
   async stop(): Promise<void> {
     await MongoConnection.getInstance().disconnect();
     await this.mongo.stop();

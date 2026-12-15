@@ -52,7 +52,7 @@ export class Patient extends Person<PatientProps> {
 
   static register(id: string, professionalId: string, details: PatientDetails, now: Date): Patient {
     return new Patient(id, {
-      ...Patient.validate(details),
+      ...Patient.validate(details, now),
       professionalId,
       status: 'active',
       statusChangedAt: now,
@@ -71,7 +71,7 @@ export class Patient extends Person<PatientProps> {
     return dni.replace(/[.\s-]/g, '');
   }
 
-  private static validate(details: PatientDetails): PatientDetails {
+  private static validate(details: PatientDetails, now: Date): PatientDetails {
     const firstName = details.firstName.trim();
     const lastName = details.lastName.trim();
     if (!firstName || !lastName) {
@@ -81,6 +81,9 @@ export class Patient extends Person<PatientProps> {
     if (!Patient.DNI_PATTERN.test(dni)) {
       throw new ValidationError('DNI must have 7 or 8 digits', { field: 'dni' });
     }
+    if (details.birthDate && details.birthDate.getTime() > now.getTime()) {
+      throw new ValidationError('Birth date cannot be in the future', { field: 'birthDate' });
+    }
     if (details.debt < 0) {
       throw new ValidationError('Debt cannot be negative', { field: 'debt' });
     }
@@ -89,7 +92,7 @@ export class Patient extends Person<PatientProps> {
   }
 
   updateDetails(details: PatientDetails, now: Date): void {
-    this.props = { ...this.props, ...Patient.validate(details), updatedAt: now };
+    this.props = { ...this.props, ...Patient.validate(details, now), updatedAt: now };
   }
 
   changeStatus(status: ManualPatientStatus, now: Date): void {

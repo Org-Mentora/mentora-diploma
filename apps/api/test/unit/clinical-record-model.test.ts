@@ -66,6 +66,28 @@ describe('ClinicalRecord aggregate (CU-08, CU-09, CU-11)', () => {
       ),
     ).toThrow('reason is required');
   });
+
+  it('requires the evolution and rejects dates in the future', () => {
+    const base = {
+      date: at('2030-01-10T10:00:00Z'),
+      type: 'virtual' as const,
+      reason: 'Control',
+      observations: null,
+      evolution: 'Stable',
+      diagnosis: null,
+      medications: [],
+    };
+    const now = at('2030-01-10T10:00:00Z');
+    expect(() => Consultation.record('c-1', { ...base, evolution: ' ' }, now)).toThrow(
+      'evolution is required',
+    );
+    expect(() =>
+      Consultation.record('c-2', { ...base, date: at('2030-01-10T11:00:00Z') }, now),
+    ).toThrow('cannot be in the future');
+    expect(
+      Consultation.record('c-3', { ...base, date: at('2030-01-10T10:04:00Z') }, now).date,
+    ).toEqual(at('2030-01-10T10:04:00Z'));
+  });
 });
 
 describe('Medication (CU-12)', () => {

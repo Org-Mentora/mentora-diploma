@@ -9,6 +9,7 @@ import {
 } from '@/model/api/generated/mentoraApi';
 import {
   emptyPatientForm,
+  PATIENT_GENDERS,
   PatientForm,
   type PatientFormValues,
   patientFormSchema,
@@ -16,13 +17,18 @@ import {
 import { useUserFeedback } from '@/model/platform/Platform';
 import { useTranslation } from '@/shared/i18n';
 
+export type { PatientFormValues };
+
 export interface PatientFormViewModel {
   form: UseFormReturn<PatientFormValues>;
+  genderOptions: { value: string; label: string }[];
   isEdit: boolean;
   isSubmitting: boolean;
   error: UiError | null;
   submit: () => Promise<void>;
 }
+
+const SERVER_FIELDS = ['dni', 'birthDate', 'gender', 'phone', 'email'] as const;
 
 interface Options {
   patientId?: string | undefined;
@@ -66,8 +72,9 @@ export function usePatientFormViewModel({ patientId, onSaved }: Options): Patien
       onSaved(saved.id);
     } catch (caught) {
       const uiError = ApiErrorAdapter.toUiError(caught);
-      if (uiError?.field === 'dni') {
-        form.setError('dni', { message: uiError.message });
+      const field = SERVER_FIELDS.find((name) => name === uiError?.field);
+      if (field && uiError) {
+        form.setError(field, { message: uiError.message });
       } else {
         setError(uiError);
       }
@@ -76,6 +83,10 @@ export function usePatientFormViewModel({ patientId, onSaved }: Options): Patien
 
   return {
     form,
+    genderOptions: PATIENT_GENDERS.map((value) => ({
+      value,
+      label: t(`patients.gender.${value}`),
+    })),
     isEdit,
     isSubmitting: creating.isLoading || updating.isLoading,
     error,

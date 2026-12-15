@@ -1,6 +1,7 @@
 import type { PatientDto, PatientSummaryDto } from '@mentora/contracts';
 import { translate as t } from '@/shared/i18n';
 import { Formats } from '../format/Formats';
+import { PatientForm } from './patient.form';
 
 export type PatientStatus = PatientDto['status'];
 export type StatusTone = 'success' | 'secondary' | 'warning';
@@ -60,6 +61,11 @@ export class PatientAdapter {
     };
   }
 
+  static genderLabel(gender: string | null): string {
+    const code = PatientForm.genderOf(gender);
+    return code ? t(`patients.gender.${code}`) : (gender ?? EMPTY);
+  }
+
   static toProfile(dto: PatientDto): PatientProfile {
     const age = dto.age === null ? null : t('patients.age', { count: dto.age });
     const origin = t(`patients.origin.${dto.statusOrigin}`);
@@ -78,7 +84,7 @@ export class PatientAdapter {
       observations: dto.observations,
       details: [
         { label: t('patients.field.birthDate'), value: PatientAdapter.date(dto.birthDate) },
-        { label: t('patients.field.gender'), value: dto.gender ?? EMPTY },
+        { label: t('patients.field.gender'), value: PatientAdapter.genderLabel(dto.gender) },
         { label: t('patients.field.phone'), value: dto.phone ?? EMPTY },
         { label: t('patients.field.email'), value: dto.email ?? EMPTY },
         { label: t('patients.field.address'), value: dto.address ?? EMPTY },

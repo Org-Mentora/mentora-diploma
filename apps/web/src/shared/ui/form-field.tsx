@@ -8,15 +8,25 @@ interface FormFieldProps {
   label?: string;
   error?: string | undefined;
   hint?: string;
+  required?: boolean;
   className?: string;
   children: ReactNode;
 }
 
-function FormField({ id, label, error, hint, className, children }: FormFieldProps) {
+function FormField({ id, label, error, hint, required, className, children }: FormFieldProps) {
   const { t } = useTranslation();
   return (
-    <div className={cn('grid gap-2', className)}>
-      {label && <Label htmlFor={id}>{label}</Label>}
+    <div className={cn('grid content-start gap-2', className)}>
+      {label && (
+        <Label htmlFor={id}>
+          {label}
+          {required && (
+            <span aria-hidden="true" className="-ml-1.5 text-destructive">
+              *
+            </span>
+          )}
+        </Label>
+      )}
       {children}
       {error ? (
         <p id={`${id}-error`} role="alert" className="text-destructive text-sm">

@@ -12,7 +12,7 @@ describe('Clinical record API (CU-08, CU-09, CU-11, CU-12)', () => {
     agent = await t.loggedInAgent();
     const { body } = await agent
       .post('/api/patients')
-      .send({ firstName: 'Clara', lastName: 'Ruiz', dni: '35666777' })
+      .send(TestApp.patient({ firstName: 'Clara', lastName: 'Ruiz', dni: '35666777' }))
       .expect(201);
     patientId = body.id;
     base = `/api/patients/${patientId}/clinical-record`;
@@ -45,7 +45,7 @@ describe('Clinical record API (CU-08, CU-09, CU-11, CU-12)', () => {
 
   it('CU-09 registers a consultation with evolution, DSM-5 diagnosis and medications', async () => {
     const response = await agent.post(`${base}/consultations`).send({
-      date: '2030-01-05T15:00:00.000Z',
+      date: '2029-12-05T15:00:00.000Z',
       type: 'in_person',
       reason: 'Persistent worry and insomnia',
       evolution: 'Reports improvement in sleep',
@@ -65,29 +65,42 @@ describe('Clinical record API (CU-08, CU-09, CU-11, CU-12)', () => {
     expect(response.status).toBe(201);
     expect(response.body).toMatchObject({
       reason: 'Persistent worry and insomnia',
+      evolution: 'Reports improvement in sleep',
       diagnosis: { code: 'F41.1', name: 'Generalized anxiety disorder' },
       medications: [{ name: 'Sertraline' }, { name: 'Clonazepam', indications: 'Only if needed' }],
     });
   });
 
-  it('CU-09 accepts a consultation without evolution nor diagnosis', async () => {
+  it('CU-09 requires the evolution, accepts no diagnosis and rejects future dates', async () => {
+    const control = { date: '2029-12-15T15:00:00.000Z', type: 'virtual', reason: 'Control' };
+    await agent.post(`${base}/consultations`).send(control).expect(400);
     await agent
       .post(`${base}/consultations`)
-      .send({ date: '2030-02-05T15:00:00.000Z', type: 'virtual', reason: 'Control' })
+      .send({ ...control, evolution: '   ' })
+      .expect(400);
+    await agent
+      .post(`${base}/consultations`)
+      .send({ ...control, date: '2030-02-01T10:00:00.000Z', evolution: 'Stable' })
+      .expect(400);
+    await agent
+      .post(`${base}/consultations`)
+      .send({ ...control, evolution: 'Stable' })
       .expect(201);
   });
 
   it('CU-11 rejects diagnoses outside the catalog; CU-12 requires medication fields', async () => {
     const unknown = await agent.post(`${base}/consultations`).send({
-      date: '2030-01-05T15:00:00.000Z',
+      date: '2029-12-05T15:00:00.000Z',
       type: 'in_person',
       reason: 'x',
+      evolution: 'Stable',
       diagnosisCode: 'Z99',
     });
     const incompleteMedication = await agent.post(`${base}/consultations`).send({
-      date: '2030-01-05T15:00:00.000Z',
+      date: '2029-12-05T15:00:00.000Z',
       type: 'in_person',
       reason: 'x',
+      evolution: 'Stable',
       medications: [{ name: 'Sertraline' }],
     });
 
@@ -112,9 +125,10 @@ describe('Clinical record API (CU-08, CU-09, CU-11, CU-12)', () => {
     await agent
       .post(`${base}/consultations`)
       .send({
-        date: '2030-03-05T15:00:00.000Z',
+        date: '2029-12-25T15:00:00.000Z',
         type: 'in_person',
         reason: 'Low mood',
+        evolution: 'Stable',
         diagnosisCode: 'F32.1',
       })
       .expect(201);
@@ -130,20 +144,30 @@ describe('Clinical record API (CU-08, CU-09, CU-11, CU-12)', () => {
     await other.get(base).expect(404);
     await other
       .post(`${base}/consultations`)
-      .send({ date: '2030-01-05T15:00:00.000Z', type: 'in_person', reason: 'x' })
+      .send({
+        date: '2029-12-05T15:00:00.000Z',
+        type: 'in_person',
+        reason: 'x',
+        evolution: 'Stable',
+      })
       .expect(404);
   });
 
   it('logs every read and write of the record, newest first, only for its owner', async () => {
     const { body: patient } = await agent
       .post('/api/patients')
-      .send({ firstName: 'Inés', lastName: 'Sosa', dni: '30999888' })
+      .send(TestApp.patient({ firstName: 'Inés', lastName: 'Sosa', dni: '30999888' }))
       .expect(201);
     const url = `/api/patients/${patient.id}/clinical-record`;
 
     const { body: consultation } = await agent
       .post(`${url}/consultations`)
-      .send({ date: '2030-01-05T15:00:00.000Z', type: 'in_person', reason: 'First visit' })
+      .send({
+        date: '2029-12-05T15:00:00.000Z',
+        type: 'in_person',
+        reason: 'First visit',
+        evolution: 'Stable',
+      })
       .expect(201);
     for (const read of [url, `${url}/consultations/${consultation.id}`, `${url}/diagnoses`]) {
       t.clock.advanceMinutes(1);
@@ -166,15 +190,18 @@ describe('Clinical record API (CU-08, CU-09, CU-11, CU-12)', () => {
   it('CU-09 keeps every consultation registered concurrently (ADR-0025)', async () => {
     const { body: patient } = await agent
       .post('/api/patients')
-      .send({ firstName: 'Tomás', lastName: 'Paz', dni: '30111222' })
+      .send(TestApp.patient({ firstName: 'Tomás', lastName: 'Paz', dni: '30111222' }))
       .expect(201);
     const url = `/api/patients/${patient.id}/clinical-record`;
 
     const responses = await Promise.all(
       Array.from({ length: 5 }, (_, i) =>
-        agent
-          .post(`${url}/consultations`)
-          .send({ date: '2030-03-05T15:00:00.000Z', type: 'virtual', reason: `Visit ${i}` }),
+        agent.post(`${url}/consultations`).send({
+          date: '2029-12-25T15:00:00.000Z',
+          type: 'virtual',
+          reason: `Visit ${i}`,
+          evolution: 'Stable',
+        }),
       ),
     );
 

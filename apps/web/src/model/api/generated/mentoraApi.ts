@@ -1116,10 +1116,10 @@ export type PatientInputDto = {
   firstName: string;
   lastName: string;
   dni: string;
-  birthDate?: string | null;
-  gender?: string | null;
-  phone?: string | null;
-  email?: string | null;
+  birthDate: string;
+  gender: "female" | "male" | "non_binary" | "other" | "undisclosed";
+  phone: string;
+  email: string;
   address?: string | null;
   healthInsurance?: string | null;
   memberNumber?: string | null;
@@ -1210,7 +1210,7 @@ export type RegisterConsultationRequestDto = {
   type: "in_person" | "virtual";
   reason: string;
   observations?: string | null;
-  evolution?: string | null;
+  evolution: string;
   diagnosisCode?: string | null;
   medications?: MedicationInputDto[];
 };

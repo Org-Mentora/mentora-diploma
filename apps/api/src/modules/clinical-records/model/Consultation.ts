@@ -18,6 +18,8 @@ export interface ConsultationProps {
 
 export type NewConsultation = Omit<ConsultationProps, 'recordedAt'>;
 
+const CLOCK_SKEW_MS = 5 * 60 * 1000;
+
 // Entity
 export class Consultation extends Entity<ConsultationProps> {
   static record(id: string, data: NewConsultation, now: Date): Consultation {
@@ -25,11 +27,18 @@ export class Consultation extends Entity<ConsultationProps> {
     if (!reason) {
       throw new ValidationError('The consultation reason is required', { field: 'reason' });
     }
+    const evolution = data.evolution?.trim() ?? '';
+    if (!evolution) {
+      throw new ValidationError('The evolution is required', { field: 'evolution' });
+    }
+    if (data.date.getTime() > now.getTime() + CLOCK_SKEW_MS) {
+      throw new ValidationError('The consultation date cannot be in the future', { field: 'date' });
+    }
     return new Consultation(id, {
       ...data,
       reason,
       observations: data.observations?.trim() || null,
-      evolution: data.evolution?.trim() || null,
+      evolution,
       medications: [...data.medications],
       recordedAt: now,
     });

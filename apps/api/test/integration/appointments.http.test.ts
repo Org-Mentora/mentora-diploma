@@ -11,7 +11,7 @@ describe('Appointments API (CU-10)', () => {
     agent = await t.loggedInAgent();
     const { body } = await agent
       .post('/api/patients')
-      .send({ firstName: 'Tomás', lastName: 'Silva', dni: '36777888' })
+      .send(TestApp.patient({ firstName: 'Tomás', lastName: 'Silva', dni: '36777888' }))
       .expect(201);
     patientId = body.id;
   });

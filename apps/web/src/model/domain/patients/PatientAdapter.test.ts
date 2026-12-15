@@ -1,7 +1,7 @@
 import type { PatientDto } from '@mentora/contracts';
 import { describe, expect, it } from 'vitest';
 import { PatientAdapter } from './PatientAdapter';
-import { PatientForm } from './patient.form';
+import { PatientForm, patientFormSchema } from './patient.form';
 
 const dto: PatientDto = {
   id: 'p-1',
@@ -58,7 +58,8 @@ describe('PatientForm', () => {
       allergies: 'Penicillin, latex ,',
       familyContactPhone: '',
       debt: '1500',
-      email: '',
+      email: ' juan@example.com ',
+      gender: 'male',
     });
 
     expect(input).toMatchObject({
@@ -66,7 +67,43 @@ describe('PatientForm', () => {
       allergies: ['Penicillin', 'latex'],
       familyContact: null,
       debt: 1500,
-      email: null,
+      email: 'juan@example.com',
+      gender: 'male',
     });
+  });
+
+  it('maps legacy free-text genders to the fixed options', () => {
+    expect(PatientForm.genderOf('Male')).toBe('male');
+    expect(PatientForm.genderOf('Femenino')).toBe('female');
+    expect(PatientForm.genderOf('unknown')).toBeNull();
+    expect(PatientForm.genderOf(null)).toBeNull();
+    expect(PatientAdapter.genderLabel('Female')).toBe('Female');
+    expect(PatientAdapter.genderLabel('Custom')).toBe('Custom');
+  });
+
+  it('requires birth date, gender, phone and email, and a complete family contact', () => {
+    const valid = { ...PatientForm.fromDto(dto), gender: 'male', email: 'juan@example.com' };
+    expect(patientFormSchema.safeParse(valid).success).toBe(true);
+
+    const issues = (values: Record<string, string>) =>
+      patientFormSchema
+        .safeParse({ ...valid, ...values })
+        .error?.issues.map((i) => [i.path[0], i.message]);
+
+    expect(issues({ birthDate: '', gender: '', phone: '', email: '' })).toEqual([
+      ['birthDate', 'validation.required'],
+      ['gender', 'validation.selectOption'],
+      ['phone', 'validation.phone'],
+      ['email', 'validation.required'],
+    ]);
+    expect(issues({ birthDate: '2999-01-01' })).toEqual([
+      ['birthDate', 'validation.birthDateFuture'],
+    ]);
+    expect(issues({ familyContactPhone: '' })).toEqual([
+      ['familyContactPhone', 'validation.familyContact'],
+    ]);
+    expect(issues({ familyContactName: '' })).toEqual([
+      ['familyContactName', 'validation.familyContact'],
+    ]);
   });
 });

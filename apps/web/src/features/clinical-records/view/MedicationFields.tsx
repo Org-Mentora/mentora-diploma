@@ -50,8 +50,14 @@ export function MedicationFields({ form, medications, onAdd }: MedicationFieldsP
                 id={id}
                 label={t(column.label)}
                 error={errors?.[index]?.[column.key]?.message}
+                required
               >
-                <Input id={id} {...form.register(id)} />
+                <Input
+                  id={id}
+                  required
+                  aria-invalid={!!errors?.[index]?.[column.key]}
+                  {...form.register(id)}
+                />
               </FormField>
             );
           })}

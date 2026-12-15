@@ -3102,9 +3102,11 @@ classDiagram
     +statusLabel(status)$ string
     +formatDni(dni)$ string
     +toListItem(dto)$ PatientListItem
+    +genderLabel(gender)$ string
     +toProfile(dto)$ PatientProfile
   }
   class PatientForm {
+    +genderOf(value)$ PatientGender | null
     +fromDto(dto)$ PatientFormValues
     +toInput(values)$ PatientInputDto
   }

@@ -25,7 +25,7 @@ export class RegisterConsultationPresenter extends Presenter<
         type: data.type,
         reason: data.reason,
         observations: data.observations ?? null,
-        evolution: data.evolution ?? null,
+        evolution: data.evolution,
         diagnosisCode: data.diagnosisCode || null,
         medications: (data.medications ?? []).map((m) => ({
           ...m,

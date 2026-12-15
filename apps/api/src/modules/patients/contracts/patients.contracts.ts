@@ -51,15 +51,24 @@ export const PatientSummarySchema = z
 
 const optionalText = (max: number) => z.string().trim().max(max).nullable().optional();
 
+export const PATIENT_GENDERS = ['female', 'male', 'non_binary', 'other', 'undisclosed'] as const;
+
 export const PatientInputSchema = z
   .object({
     firstName: z.string().trim().min(1).max(80),
     lastName: z.string().trim().min(1).max(80),
-    dni: z.string().trim().min(7).max(12).meta({ example: '30123456' }),
-    birthDate: z.iso.date().nullable().optional(),
-    gender: optionalText(40),
-    phone: optionalText(30),
-    email: z.email().nullable().optional(),
+    dni: z
+      .string()
+      .trim()
+      .refine(
+        (value) => /^\d{7,8}$/.test(value.replace(/[.\s-]/g, '')),
+        'DNI must have 7 or 8 digits',
+      )
+      .meta({ example: '30123456' }),
+    birthDate: z.iso.date(),
+    gender: z.enum(PATIENT_GENDERS),
+    phone: z.string().trim().min(6).max(30),
+    email: z.email(),
     address: optionalText(200),
     healthInsurance: optionalText(120),
     memberNumber: optionalText(60),

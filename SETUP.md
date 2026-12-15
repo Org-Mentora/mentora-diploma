@@ -59,9 +59,9 @@ account already exists, it does nothing.
 | Data | Details |
 | --- | --- |
 | Professional | Laura Gómez, Clinical Psychology, 2 offices, 14-day trial, Visa test card `•••• 4242`, monthly plan chosen |
-| Patients (8) | Full and minimal profiles. Juan Pérez has insurance, a family contact and allergies. Martín Rodríguez has debt. Sofía Martínez has no phone, so her messages go by email. Diego López is discharged |
+| Patients (8) | Full and minimal profiles. Juan Pérez has insurance, a family contact and allergies. Martín Rodríguez has debt. Sofía Martínez booked online without a phone (accepted request), so her messages go by email. Diego López is discharged |
 | Clinical records | 8 consultations with DSM-5 diagnoses (F41.1, F32.1, F43.10, F42.2, F43.21) and medications (sertraline, escitalopram, fluoxetine), dated 7 to 90 days ago |
-| Agenda | 7 appointments in the next 7 days, in person and virtual (Ana Romero's is cancelled), with WhatsApp confirmations in each patient's "Messages" tab |
+| Agenda | 6 appointments in the next 7 days plus Sofía's accepted online booking about two weeks ahead, in person and virtual (Ana Romero's is cancelled), with WhatsApp confirmations in each patient's "Messages" tab |
 | Virtual consultation | A Jitsi meeting for Lucía Fernández's virtual appointment |
 | Access log | Juan Pérez's record has view and register entries |
 

@@ -36,10 +36,17 @@ export function NewConsultationPage() {
                 id="date"
                 label={t('clinical.field.dateTime')}
                 error={errors.date?.message}
+                required
               >
-                <Input id="date" type="datetime-local" {...vm.form.register('date')} />
+                <Input
+                  id="date"
+                  type="datetime-local"
+                  required
+                  aria-invalid={!!errors.date}
+                  {...vm.form.register('date')}
+                />
               </FormField>
-              <FormField id="type" label={t('clinical.field.type')}>
+              <FormField id="type" label={t('clinical.field.type')} required>
                 <NativeSelect id="type" {...vm.form.register('type')}>
                   <option value="in_person">{t('agenda.modality.in_person')}</option>
                   <option value="virtual">{t('agenda.modality.virtual')}</option>
@@ -50,15 +57,29 @@ export function NewConsultationPage() {
                 label={t('clinical.field.reason')}
                 className="sm:col-span-2"
                 error={errors.reason?.message}
+                required
               >
-                <Input id="reason" aria-invalid={!!errors.reason} {...vm.form.register('reason')} />
+                <Input
+                  id="reason"
+                  required
+                  aria-invalid={!!errors.reason}
+                  {...vm.form.register('reason')}
+                />
               </FormField>
               <FormField
                 id="evolution"
                 label={t('clinical.field.evolution')}
                 className="sm:col-span-2"
+                error={errors.evolution?.message}
+                required
               >
-                <Textarea id="evolution" rows={5} {...vm.form.register('evolution')} />
+                <Textarea
+                  id="evolution"
+                  rows={5}
+                  required
+                  aria-invalid={!!errors.evolution}
+                  {...vm.form.register('evolution')}
+                />
               </FormField>
               <FormField
                 id="observations"

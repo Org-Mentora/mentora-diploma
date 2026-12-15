@@ -27,7 +27,7 @@ describe('Care automation API (CU-07 automatic, CU-14, CU-15)', () => {
   const patient = async (extra: Record<string, unknown> = {}) => {
     const { body } = await agent
       .post('/api/patients')
-      .send({ firstName: 'Lucía', lastName: 'Paz', dni: nextDni(), ...extra })
+      .send(TestApp.patient({ firstName: 'Lucía', lastName: 'Paz', dni: nextDni(), ...extra }))
       .expect(201);
     return body.id as string;
   };
@@ -62,16 +62,16 @@ describe('Care automation API (CU-07 automatic, CU-14, CU-15)', () => {
     });
 
     it('skips patients without phone, retries once and never blocks the agenda', async () => {
-      const noPhone = await patient();
+      const noPhone = await t.clearPatientContact(await patient(), ['phone', 'email']);
       await schedule(noPhone, '2030-01-21T13:00:00.000Z').expect(201);
       expect((await notifications(noPhone))[0]).toMatchObject({ status: 'skipped', attempts: 0 });
 
-      const flaky = await patient({ phone: '1155551111' });
+      const flaky = await t.clearPatientContact(await patient({ phone: '1155551111' }), ['email']);
       t.whatsapp.failNext(1);
       await schedule(flaky, '2030-01-22T13:00:00.000Z').expect(201);
       expect((await notifications(flaky))[0]).toMatchObject({ status: 'sent', attempts: 2 });
 
-      const broken = await patient({ phone: '1155552222' });
+      const broken = await t.clearPatientContact(await patient({ phone: '1155552222' }), ['email']);
       t.whatsapp.failNext(1, true);
       await schedule(broken, '2030-01-23T13:00:00.000Z').expect(201);
       expect((await notifications(broken))[0]).toMatchObject({
@@ -180,7 +180,7 @@ describe('Care automation API (CU-07 automatic, CU-14, CU-15)', () => {
     });
 
     it('starts a call from the patient file and keeps the history', async () => {
-      const id = await patient();
+      const id = await t.clearPatientContact(await patient(), ['phone', 'email']);
       const started = await agent.post('/api/virtual-meetings').send({ patientId: id }).expect(201);
       expect(started.body).toMatchObject({ appointmentId: null, invitationStatus: 'skipped' });
 
@@ -190,7 +190,9 @@ describe('Care automation API (CU-07 automatic, CU-14, CU-15)', () => {
     });
 
     it('emails the invitation when the patient has no phone', async () => {
-      const id = await patient({ email: 'lucia.paz@mail.test' });
+      const id = await t.clearPatientContact(await patient({ email: 'lucia.paz@mail.test' }), [
+        'phone',
+      ]);
 
       const started = await agent.post('/api/virtual-meetings').send({ patientId: id }).expect(201);
 
@@ -231,7 +233,12 @@ describe('Care automation API (CU-07 automatic, CU-14, CU-15)', () => {
       t.clock.set(new Date('2030-03-15T12:00:00.000Z'));
       await agent
         .post(`/api/patients/${treated}/clinical-record/consultations`)
-        .send({ date: '2030-03-15T12:00:00.000Z', type: 'in_person', reason: 'Control' })
+        .send({
+          date: '2030-03-15T12:00:00.000Z',
+          type: 'in_person',
+          reason: 'Control',
+          evolution: 'Stable',
+        })
         .expect(201);
 
       t.clock.set(new Date('2030-04-02T12:00:00.000Z'));

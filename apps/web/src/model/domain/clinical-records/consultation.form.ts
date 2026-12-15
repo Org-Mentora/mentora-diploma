@@ -11,11 +11,17 @@ const medicationSchema = z.object({
 });
 
 export const consultationFormSchema = z.object({
-  date: z.string().min(1, 'validation.required'),
+  date: z
+    .string()
+    .min(1, 'validation.required')
+    .refine(
+      (value) => new Date(value).getTime() <= Date.now() + 5 * 60 * 1000,
+      'validation.consultationFuture',
+    ),
   type: z.enum(['in_person', 'virtual']),
   reason: z.string().trim().min(1, 'validation.required'),
   observations: z.string(),
-  evolution: z.string(),
+  evolution: z.string().trim().min(1, 'validation.required'),
   diagnosis: z.object({ code: z.string(), name: z.string() }).nullable(),
   medications: z.array(medicationSchema),
 });
@@ -52,7 +58,7 @@ export class ConsultationForm {
       type: values.type,
       reason: values.reason.trim(),
       observations: orNull(values.observations),
-      evolution: orNull(values.evolution),
+      evolution: values.evolution.trim(),
       diagnosisCode: values.diagnosis?.code ?? null,
       medications: values.medications.map((m) => ({
         name: m.name.trim(),
