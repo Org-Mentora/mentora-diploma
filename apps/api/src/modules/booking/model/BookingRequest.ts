@@ -31,6 +31,7 @@ export interface BookingRequestProps {
 const DNI = /^\d{7,8}$/;
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const MAX_TEXT = 500;
+const MIN_PHONE_LENGTH = 6;
 
 // Aggregate Root
 export class BookingRequest extends Entity<BookingRequestProps> {
@@ -48,7 +49,7 @@ export class BookingRequest extends Entity<BookingRequestProps> {
   ): BookingRequest {
     return new BookingRequest(id, {
       professionalId,
-      requester: BookingRequest.validRequester(data.requester),
+      requester: BookingRequest.validRequester(data.requester, now),
       startsAt: data.startsAt,
       durationMinutes: data.durationMinutes,
       modality: data.modality,
@@ -70,7 +71,7 @@ export class BookingRequest extends Entity<BookingRequestProps> {
     return dni.replace(/[.\s-]/g, '');
   }
 
-  private static validRequester(requester: Requester): Requester {
+  private static validRequester(requester: Requester, now: Date): Requester {
     const firstName = requester.firstName.trim();
     const lastName = requester.lastName.trim();
     if (!firstName || !lastName) {
@@ -82,6 +83,12 @@ export class BookingRequest extends Entity<BookingRequestProps> {
     }
     const phone = requester.phone?.trim() || null;
     const email = requester.email?.trim().toLowerCase() || null;
+    if (phone && phone.length < MIN_PHONE_LENGTH) {
+      throw new ValidationError('Enter a valid phone', { field: 'phone' });
+    }
+    if (requester.birthDate && requester.birthDate.getTime() > now.getTime()) {
+      throw new ValidationError('Birth date cannot be in the future', { field: 'birthDate' });
+    }
     if (!phone && !email) {
       throw new ValidationError('Leave a phone number or an email to confirm the appointment', {
         field: 'phone',

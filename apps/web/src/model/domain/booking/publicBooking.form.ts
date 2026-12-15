@@ -1,4 +1,5 @@
 import type { CreateBookingRequestDto } from '@mentora/contracts';
+import { format } from 'date-fns';
 import { z } from 'zod';
 
 export const publicBookingSchema = z
@@ -6,8 +7,16 @@ export const publicBookingSchema = z
     firstName: z.string().trim().min(1, 'validation.required'),
     lastName: z.string().trim().min(1, 'validation.required'),
     dni: z.string().refine((v) => /^\d{7,8}$/.test(v.replace(/[.\s-]/g, '')), 'validation.dni'),
-    birthDate: z.string(),
-    phone: z.string().trim(),
+    birthDate: z
+      .string()
+      .refine(
+        (v) => v === '' || v <= format(new Date(), 'yyyy-MM-dd'),
+        'validation.birthDateFuture',
+      ),
+    phone: z
+      .string()
+      .trim()
+      .refine((v) => v === '' || v.length >= 6, 'validation.phone'),
     email: z.union([z.literal(''), z.email('validation.email')]),
     reason: z.string().max(500),
     modality: z.enum(['in_person', 'virtual']),

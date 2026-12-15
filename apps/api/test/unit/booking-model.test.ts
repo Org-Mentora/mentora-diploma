@@ -108,6 +108,24 @@ describe('BookingRequest', () => {
     expect(request.expireIfPast(new Date('2030-01-03T12:00:00.000Z'))).toBe(true);
     expect(() => request.reject(null, now)).toThrow('already expired');
   });
+
+  it('rejects a too short phone and a birth date in the future', () => {
+    const withRequester = (changes: Record<string, unknown>) => ({
+      ...data,
+      requester: { ...data.requester, phone: '1155550000', ...changes },
+    });
+    expect(() => BookingRequest.submit('r1', 'prof', withRequester({ phone: '12' }), now)).toThrow(
+      'Enter a valid phone',
+    );
+    expect(() =>
+      BookingRequest.submit(
+        'r1',
+        'prof',
+        withRequester({ birthDate: new Date('2031-01-01T00:00:00.000Z') }),
+        now,
+      ),
+    ).toThrow('Birth date cannot be in the future');
+  });
 });
 
 describe('MonthRange', () => {

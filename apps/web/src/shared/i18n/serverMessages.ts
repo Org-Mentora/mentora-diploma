@@ -15,6 +15,7 @@ const ES: Record<string, string> = {
   'Choose a plan before registering a payment': 'Elegí un plan antes de registrar un pago',
   'DNI must have 7 or 8 digits': 'El DNI tiene 7 u 8 dígitos',
   'Birth date cannot be in the future': 'La fecha de nacimiento no puede ser futura',
+  'Enter a valid phone': 'Ingresá un teléfono válido',
   'Dates use the YYYY-MM-DD format': 'Las fechas usan el formato AAAA-MM-DD',
   'Debt cannot be negative': 'La deuda no puede ser negativa',
   'Each time range must fit at least one slot':

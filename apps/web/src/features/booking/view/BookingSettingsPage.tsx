@@ -69,6 +69,7 @@ export function BookingSettingsPage() {
           <FormField
             id="slotMinutes"
             label={t('booking.settings.slotMinutes')}
+            required
             error={errors.slotMinutes?.message}
           >
             <Input
@@ -83,6 +84,7 @@ export function BookingSettingsPage() {
           <FormField
             id="minNoticeHours"
             label={t('booking.settings.minNotice')}
+            required
             error={errors.minNoticeHours?.message}
           >
             <Input
@@ -96,6 +98,7 @@ export function BookingSettingsPage() {
           <FormField
             id="horizonDays"
             label={t('booking.settings.horizon')}
+            required
             error={errors.horizonDays?.message}
           >
             <Input

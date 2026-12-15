@@ -85,4 +85,19 @@ describe('BookingAdapter (patient online booking)', () => {
     expect(publicBookingSchema.safeParse(values).success).toBe(false);
     expect(publicBookingSchema.safeParse({ ...values, email: 'a@b.co' }).success).toBe(true);
   });
+
+  it('rejects a too short phone and a future birth date in the public form', () => {
+    const values = {
+      ...PublicBookingForm.defaults('in_person'),
+      firstName: 'Ana',
+      lastName: 'Ruiz',
+      dni: '30111222',
+      email: 'ana@example.com',
+    };
+    const messages = (changes: Record<string, string>) =>
+      publicBookingSchema.safeParse({ ...values, ...changes }).error?.issues.map((i) => i.message);
+    expect(messages({ phone: '12' })).toEqual(['validation.phone']);
+    expect(messages({ birthDate: '2999-01-01' })).toEqual(['validation.birthDateFuture']);
+    expect(messages({ phone: '11 5555 0000', birthDate: '1990-01-01' })).toBeUndefined();
+  });
 });

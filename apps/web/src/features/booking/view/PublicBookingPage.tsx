@@ -10,9 +10,15 @@ import { Textarea } from '@/shared/ui/textarea';
 import { usePublicBookingViewModel } from '../viewmodel/usePublicBookingViewModel';
 
 const FIELDS = [
-  { name: 'firstName', label: 'auth.field.firstName', autoComplete: 'given-name' },
-  { name: 'lastName', label: 'auth.field.lastName', autoComplete: 'family-name' },
-  { name: 'dni', label: 'booking.public.dni', autoComplete: 'off', inputMode: 'numeric' },
+  { name: 'firstName', label: 'auth.field.firstName', autoComplete: 'given-name', required: true },
+  { name: 'lastName', label: 'auth.field.lastName', autoComplete: 'family-name', required: true },
+  {
+    name: 'dni',
+    label: 'booking.public.dni',
+    autoComplete: 'off',
+    inputMode: 'numeric',
+    required: true,
+  },
   { name: 'birthDate', label: 'patients.field.birthDate', autoComplete: 'bday', type: 'date' },
   { name: 'phone', label: 'booking.public.phone', autoComplete: 'tel', type: 'tel' },
   { name: 'email', label: 'auth.field.email', autoComplete: 'email', type: 'email' },
@@ -160,12 +166,14 @@ export function PublicBookingPage() {
                         id={field.name}
                         label={t(field.label)}
                         error={errors[field.name]?.message}
+                        required={'required' in field}
                       >
                         <Input
                           id={field.name}
                           type={'type' in field ? field.type : 'text'}
                           autoComplete={field.autoComplete}
                           {...('inputMode' in field ? { inputMode: field.inputMode } : {})}
+                          required={'required' in field}
                           aria-invalid={!!errors[field.name]}
                           {...vm.form.register(field.name)}
                         />
